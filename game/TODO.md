@@ -4,17 +4,17 @@
 
 - [x] Move character definitions into `characters.rpy`, image definitions into `images.rpy`, and audio definitions into `audio.rpy`.
 - [x] Keep story labels, dialogue, and choices in `script.rpy`. Check that the extracted definitions and their dependencies load in the correct order.
-- [ ] Test the refactor by starting a new game, loading an existing save, and checking that characters, images, and audio resolve during play.
+- [x] Test the refactor by starting a new game, loading an existing save, and checking that characters, images, and audio resolve during play.
 
-## Start in fullscreen
+## Start in a maximized window
 
-- [ ] Configure the game to launch in fullscreen.
-- [ ] Verify that the game opens in fullscreen on a fresh launch.
+- [x] Configure the game to launch in a maximized window.
+- [ ] Verify that the game opens in a maximized window on a fresh launch.
 
 ## Add the TemerStudio opening logo
 
-- [ ] Use *Dragon’s Heart* as a reference for the logo’s timing and fade. Locate the TemerStudio logo asset for *A Tropical Christmas*.
-- [ ] Show the TemerStudio logo at startup, then fade into the main menu.
+- [x] Use *Dragon’s Heart* as a reference for the logo’s timing and fade. Locate the TemerStudio logo asset for *A Tropical Christmas*.
+- [x] Show the TemerStudio logo at startup, then fade into the main menu.
 - [ ] Launch the game and verify the logo, fade, and main menu appear in the intended order.
 
 ## Review the new images

@@ -86,6 +86,11 @@ define config.exit_transition = dissolve
 define config.intra_transition = dissolve
 
 
+## Fade from the startup splash screen into the main menu.
+
+define config.end_splash_transition = Fade(0.4, 0.0, 0.4)
+
+
 ## A transition that is used after a game has been loaded.
 
 define config.after_load_transition = None
@@ -120,6 +125,12 @@ define config.window_hide_transition = Dissolve(.2)
 
 
 ## Preference defaults #########################################################
+
+## Open in a maximized window by default.
+
+default preferences.fullscreen = False
+default preferences.maximized = True
+
 
 ## Controls the default text speed. The default, 0, is infinite, while any other
 ## number is the number of characters per second to type out.

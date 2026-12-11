@@ -7,6 +7,7 @@
 !/game/**/*.rpym
 !/game/TODO.md
 !/game/script_version.txt
+!/game/gui/temerstudio-logo.jpg
 
 # Ignore local editor data, Ren'Py caches, and saves.
 /game/.codex/
