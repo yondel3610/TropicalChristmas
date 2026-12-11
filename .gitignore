@@ -1,0 +1,15 @@
+# Track the game source and project notes.
+*
+!/.gitignore
+!/game/
+!/game/**/
+!/game/**/*.rpy
+!/game/**/*.rpym
+!/game/TODO.md
+!/game/script_version.txt
+
+# Ignore local editor data, Ren'Py caches, and saves.
+/game/.codex/
+/game/.vscode/
+/game/cache/
+/game/saves/
