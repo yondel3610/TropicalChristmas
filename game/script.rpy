@@ -6,6 +6,13 @@ init:
     default keef_rel = 0
     default noel_rel = 0
     default acting = 0
+    default liang_rel = 0
+    default majho_rel = 0
+    default merry_unlocked = False
+    default met_amelia_at_airport = False
+    default built_kastilyong_pasko = False
+    default rode_crystal_cove = False
+    default discussed_topics = set()
 
 label start:
     stop music fadeout 1.0
@@ -83,7 +90,11 @@ label start:
 
     woman1 "Hello mare! How are you? Lapit na pasko! "
 
+    show belen happy
+
     belen "Ah! Mareng Madrid! Oh kamusta? How’s your husband? Merry Christmas ah! "
+
+    show belen normal
 
     hide belen 
     show bg chace_mateo_bedroom
@@ -91,13 +102,21 @@ label start:
     show mateo normal at right
     with dissolve
 
+    show chace young_happy
+
     narrator "{i}While they’re chatting, Mateo and I look at each other and laugh. We look up at the starry sky.{/i}"
 
     chace "Me too, Mateo! I’m super excited! It’s almost here! "
 
+    show mateo talking
+
     mateo "We’ll get to open presents, eat all the food, and... and maybe see Santa! "
 
+    show mateo normal
+
     chace "And you know what’s even cooler? This is our last Christmas here before we move to the States.  "
+
+    show chace young_normal
 
     mateo "Really? Why? "
 
@@ -107,19 +126,29 @@ label start:
 
     chace "We can build snowmen, throw snowballs, and even go sledding. Christmas in the States is so special, you’ll see."
 
+    show mateo sad
+
     mateo "So… Christmas is not special here, kuya?  "
 
+    show mateo normal
+
     chace "I mean… it is, but in the States, it's like... way more magical. It's like a winter wonderland with snow everywhere!"
+
+    show mateo talking
 
     mateo "Wow... I’m excited, kuya!! "
 
     chace "But we'll still have lots of fun here before we leave. We gotta do everything we can!  "
+
+    show mateo normal
 
     chace "Then when we’re at the States, we’ll have a real special Christmas in snow! We’ll be together everyday!"
 
     mateo "Mmm… "
 
     chace "Mateo? "
+
+    show mateo sad
 
     mateo "My teacher said that when we’re grown-ups, we won’t be spending Christmas with each other. I- Is that true, kuya?"
 
@@ -129,31 +158,51 @@ label start:
 
     chace "We’ll always spend Christmas together, Mateo. No matter what. We’re family. "
 
+    show mateo normal
+
+    show mateo talking
+
     mateo "Really? Yey! I love you, kuya Chace! "
 
     chace "This will be our last hot Christmas!! Hello snow and real Christmas!! "
 
+    show mateo normal
+
     show belen normal at center with dissolve
+
+    show belen happy
 
     belen "\"Hot Christmas,\" anak? Hahaha! That's not the right term. We call it a {i}tropical Christmas{/i}. "
 
     mateo "A tropi ca? "
 
+    show belen normal
+
     chace "Mom, when will we leave? I can’t wait to show Mateo the snow! "
 
+    show belen happy
+
     belen "When your dad arrives from the States tomorrow, he’ll take us all to live with him there. Anyway, it’s time for bed now, hm?"
+
+    show belen normal
 
     narrator "{i}We lay on our bed, sleeping together.{/i}"
 
     chace "Tomorrow’s Christmas Eve, Mateo. Just one more sleep! "
 
+    show belen demure
+
     mateo "I can’t wait, Kuya...*yawns* "
 
     belen "Good night, you two. I better not hear any more talking. "
 
+    show belen normal
+
     hide belen with dissolve
 
     chace "Hrnng… But I really can’t wait… "
+
+    show mateo demure
 
     mateo "Kuya? "
 
@@ -161,7 +210,13 @@ label start:
 
     mateo "*yawns* I love you, kuya. "
 
+    show mateo normal
+
+    show chace young_happy
+
     chace "I love you too, Mateo. Let’s get some sleep, okay? Let’s play again tomorrow. Christmas is cominggg!!"
+
+    show chace young_normal
 
     stop music fadeout 1.0
 
@@ -173,7 +228,11 @@ label start:
 
     chace "Mateo, did you hear that? "
 
+    show mateo sad
+
     mateo "Kuya, what was that noise? "
+
+    show mateo normal
 
     play sound plates_crashing
 
@@ -206,6 +265,8 @@ label start:
 
     belen "Chace, wake up. {i}Anak{/i}, we have to go now. "
 
+    show belen sad
+
     chace "Huh? What’s happening? "
 
     belen "There’s no time to explain. We’re leaving for the States with your father—immediately. Come on, get your things"
@@ -215,6 +276,8 @@ label start:
     chace "The States? Now? But... what about Christmas? "
 
     belen "We’ll still have Christmas, but we need to go now, okay? You want snow, right? There’s lots of snow there."
+
+    show belen normal
 
     narrator "{i}I grabbed my stuff. I see Mateo still sleeping. I walk to wake him up but mom stopped me.{/i}"
 
@@ -226,11 +289,19 @@ label start:
 
     remington "Hurry up! We don’t have time for this! "
 
+    show chace young_sad
+
+    show belen sad
+
     chace "Dad? You’re here? What about Mateo? He’s still sleeping. "
 
     belen "Chace, please just get in the car. Let’s talk about snow! We’ll build snowmen. "
 
+    show belen normal
+
     chace "Mateo! Mateo! Wake up! We’re leaving for the States! "
+
+    show chace young_sad
 
     show mateo cry at right with dissolve
 
@@ -363,6 +434,8 @@ label part1:
 
     manExtra1 "Friend! You finally arrived!"
 
+    call extra_airport_carolers from return_extra_airport_carolers
+
     scene black with fade
 
     narrator "{i}The sun hung low in the sky, casting a golden orange glow over everything. My fingers fumbled in my pocket for the old family photograph there – the one that mom always carried. I pulled it out and stared down at it against the dim airport light, my thumb tracing the edges of the worn-out paper.{/i}"
@@ -409,11 +482,15 @@ label part1:
 
     unknown "Kuya, over here! It’s me!"
 
+    show chace CP2_shy
+
     chace "Oh um… hello there."
 
     narrator "{i}I glanced around, half-expecting to see Mateo nearby, but there was no one else with her. Confused, I approached her and stopped just short, pointing to the sign.{/i}"
 
     chace "Hey, uh… do you know Mateo? "
+
+    show chace CP2_normal
 
     unknown "It’s me, kuya."
 
@@ -447,6 +524,8 @@ label part1:
 
     show bg road_w_trees with dissolve
 
+    show maja C_shy
+
     narrator "{i}Maja started walking, and I followed, my feet moving on autopilot. The walk to her place was supposed to be short, but it felt like miles{/i}"
 
     chace "So, do you live near here? "
@@ -454,6 +533,8 @@ label part1:
     narrator "{i}Idiot. Of course she lives near here. Why would we even be walking to her place if it’s that far?{/i}"
 
     maja "Oh um... Y-yes, kuya."
+
+    show maja C_normal
 
     chace "Great. That’s good to hear."
 
@@ -469,7 +550,11 @@ label part1:
 
     maja "Please, make yourself at home, kuya."
 
+    show chace CP2_shy
+
     chace "Thank you, Mat- I mean, Maja. Sorry."
+
+    show chace CP1_normal
 
     narrator "{i}As I stepped into Maja’s house, I had to duck slightly to avoid hitting my head on the low doorframe. The inside was smaller than I expected, cramped and bare. {/i}"
 
@@ -487,15 +572,21 @@ label part1:
 
     play sound thunder
 
+    show chace CP2_shy
+
     chace "*sighs* That was a close call, Maja. My laptop could’ve gotten soaked. "
 
     chace "Well, it’s a good thing you live nearby. I forgot to bring an umbrella with me. Thank goodness we’re here now. *nervous chuckle*"
+
+    show chace CP1_normal
 
     narrator "{i}Maja shifted, glancing at the cinderblocks before her eyes met mine for a second.{/i}"
 
     narrator "{i}The single lightbulb hanging from the ceiling flickers now and then, casting a dull glow over the space. It’s dim, but the only thing lighting the room.{/i}"
 
     narrator "{i}A Christmas tree stood in the corner—small, barely a foot tall, its fake needles looking worn and uneven. It’s decorated with a handful of old, poorly made ornaments. The single string of lights wrapped around the tree blinks weakly, probably as old as the decorations themselves.{/i}"
+
+    show maja C_shy
 
     maja "Umm… sorry it’s not much, kuya, but it keeps the rain out. "
 
@@ -505,6 +596,8 @@ label part1:
 
     maja "You can sleep here in the meantime, kuya. I’m sorry. "
 
+    show maja C_normal
+
     maja "Oh, are you hungry, kuya? I have some instant noodles that I Ican- "
 
     chace "I’ll be fine. Don’t worry.  "
@@ -513,9 +606,13 @@ label part1:
 
     maja "Your tour guide might be here before 3AM. But still, it will be a while. "
 
+    show maja C_smile
+
     narrator "{i}I nodded, glancing at the clock on the wall—barely 30 minutes past 6 PM. The storm howled outside. She smiled as she took another mat and spread it across the floor. A silence erupted between the two of us.{/i}"
 
     maja "..."
+
+    show maja C_normal
 
     chace "..."
 
@@ -527,7 +624,7 @@ label part1:
     
     label menu1:
         menu:
-            "Talk about the Christmas tree.":
+            "Talk about the Christmas tree." if "maja_christmas_tree" not in discussed_topics:
                 narrator "{i}I glance at the small, worn-out Christmas tree in the corner. It looks like it’s seen better days, but it’s there, it’s color faded ornaments softly swaying through the wind.{/i}"
 
                 chace "So, the Christmas tree... It’s really nice that you have one. "
@@ -552,11 +649,14 @@ label part1:
 
                 narrator "{i}Wait. Did I mess things up? Stupid Chace. Stupid!{/i}"
 
+                $ discussed_topics.add("maja_christmas_tree")
                 jump menu1
-            "Talk about how she got her name, Maja.":
+            "Talk about how she got her name, Maja." if "maja_name" not in discussed_topics:
                 narrator "{i}I shift uncomfortably, trying to think of something to say. Then it dawned on me. Maja blanca was the dessert we ate when we were kids. {/i}"
 
                 chace "Maja... is your name from the dessert? Maja Blanca? "
+
+                show maja C_sad
 
                 maja "Yeah. My... my adoptive father named me after it. Um... "
 
@@ -564,14 +664,21 @@ label part1:
 
                 maja "When you guys… um… you know…, he took me in. Gave me that name because I didn’t have one... well, not one that mattered to anyone anymore."
 
+                show chace CP1_sad
+
                 chace "I… I’m sorry, Maja. I didn’t know… "
 
                 maja "Don’t worry, kuya.  "
 
+                show chace CP1_normal
+
                 narrator "{i}She gives me a small, tired smile, but it doesn’t reach her eyes. Then another silence.{/i}"
 
+                show maja C_normal
+
+                $ discussed_topics.add("maja_name")
                 jump menu1
-            "Talk about her life in the Philippines.":
+            "Talk about her life in the Philippines." if "maja_life" not in discussed_topics:
                 chace "So... how’s life been for you here in the Philippines? "
 
                 maja "It’s been... okay. I’ve made do. It’s just hard. I had to figure things out on my own. After Dad—my adoptive dad—died, I didn’t have anyone."
@@ -584,6 +691,7 @@ label part1:
 
                 narrator "{i}The conversation is making everything worse, reminding both of us just how long it’s been and how much has changed.{/i}"
 
+                $ discussed_topics.add("maja_life")
                 jump menu1
             "Just sleep.":
                 narrator "{i}I pull the blanket over myself, the awkwardness between us too heavy to push through right now{/i}"
@@ -696,10 +804,14 @@ label part1:
     show isagani C_normal at right with dissolve
 
     narrator "{i}He was... handsome. His hair clung to his face, dripping with rainwater. His skin was a warm, rich brown and his eyes were black.{/i}"
+    show chace CP1_blush
+
     narrator "{i}For a second, I just stared, and to my surprise, my face flushed. I could feel a blush creeping up my cheeks, and I silently cursed myself for it. {/i}"
     narrator "{i}Isagani blinked, looking at me. He was clearly startled to see me.{/i}"
 
     isagani "Wait… Who are you? "
+
+    show chace CP1_normal
 
     narrator "{i}I quickly shook it off, stepping aside so he could get out of the storm.{/i}"
 
@@ -751,6 +863,8 @@ label part1:
 
     isagani "He wants us to sail to Boracay in the middle of this storm. "
 
+    show chace CP2_shocked
+
     chace "What?! In this? Is he serious? "
 
     isagani "He thinks the storm will make for a more thrilling video. I mean, who doesn’t want to see a boat flying through waves like a rollercoaster?"
@@ -759,13 +873,21 @@ label part1:
 
     isagani "He’s paying a lot of money to make it happen. Enough that I couldn’t say no. "
 
+    show chace CP1_normal
+
     narrator "{i}Before I could respond, a deafening crack of thunder split the air, so loud it felt like the sky itself was tearing apart. The entire house shuddered under the force of it, and the lights flickered again, dimming for a moment before returning.{/i}"
     
+    show chace CP1_scared
+
     narrator "{i}I jumped at the sound, my heart racing as the storm grew even more intense. Isagani barely flinched, though his eyes darted toward the window, gauging the weather.{/i}"
     
     narrator "{i}It did not wake Maja though. She was still sleeping soundly like a baby. {/i}"
+
+    show chace CP1_normal
     
     isagani "That’s… definitely not a good sign. "
+
+    show chace CP2_scared
 
     chace "You’re seriously thinking of sailing in this? "
 
@@ -776,6 +898,8 @@ label part1:
     narrator "{i}I took a deep breath, the idea swirling in my mind. On one hand, it sounded exhilarating, a once-in-alifetime opportunity. But on the other hand, the storm outside was downright terrifying.{/i}"
 
     chace "What?! Let’s not get ahead of ourselves. What if the storm doesn’t let up? We could get caught out there."
+
+    show chace CP1_normal
 
     narrator "{i}Another rumble of thunder echoed through the air, this one deeper, more distant, but still menacing. The storm didn’t seem like it was going to let up any time soon.{/i}"
 
@@ -807,11 +931,19 @@ label part1:
 
     isagani "Thanks, Chace. "
 
+    show chace CP1_blush
+
+    show isagani C_smile
+
     narrator "{i}He smiled at me again. I blushed as I lay back down on the mat, pulling the threadbare blanket over me. The wind screeched against the cinderblock walls, and the rain kept slamming down the tin roof like a thousand tiny hammers.{/i}"
+
+    show isagani C_normal
+
+    show chace CP1_normal
     
     label menu2:
         menu:
-            "Ask Isagani about the daredevil.":
+            "Ask Isagani about the daredevil." if "isagani_daredevil" not in discussed_topics:
                 narrator "{i}I shifted slightly on the mat, clearing my throat quietly{/i}"
 
                 chace "Hey..."
@@ -856,8 +988,9 @@ label part1:
 
                 isagani "But don’t worry. You don’t have to go if you don’t want to. "
                 
+                $ discussed_topics.add("isagani_daredevil")
                 jump menu2
-            "Ask Isagani about the weather.":
+            "Ask Isagani about the weather." if "isagani_weather" not in discussed_topics:
                 chace "Is this storm normal for this time of year? It feels… intense. "
 
                 play sound thunder
@@ -876,8 +1009,9 @@ label part1:
 
                 isagani "It becomes like… what do you call that… white noise after a while. "
                 
+                $ discussed_topics.add("isagani_weather")
                 jump menu2
-            "Ask Isagani about Christmas in the Philippines.":
+            "Ask Isagani about Christmas in the Philippines." if "isagani_christmas" not in discussed_topics:
                 narrator "{i}Lightning flashed again, illuminating Maja’s small, cluttered room for a split second.{/i}"
                 
                 narrator "{i}My eyes caught on the small Christmas tree in the corner—its plastic branches strung with faded tinsel and a few mismatched ornaments.{/i}"
@@ -892,15 +1026,23 @@ label part1:
 
                 chace "I-It’s gave… not said, Isagani. It’s my true love gave to me 🎶"
 
+                show chace CP1_blush
+
                 narrator "{i}I blush, hearing Isagani say the words “true love”. Get yourself together, Chace. GET. YOURSELF. TOGETHER.{/i}"
 
                 isagani "Christmas here is different from what you might be used to. We start celebrating pretty early—usually in September. Lots of lights, parols, Christmas carols on the streets. People go all out, even if they don’t have much."
 
+                show chace CP1_normal
+
                 chace "Even in storms like this? "
+
+                show isagani C_happy
 
                 isagani "Hahaha! Storms frequent this place. But it’s not that frequent that it ruins Christmas.  "
 
                 isagani "I think you'd like it. There’s always something happening—Noche Buena, Simbang Gabi. People coming together and reuniting with family and loved ones. You’d see it once we arrive in Boracay."
+
+                show isagani C_normal
 
                 narrator "{i}I took a look at Maja, still soundly sleeping in her mat{/i}"
 
@@ -908,11 +1050,16 @@ label part1:
 
                 narrator "{i}For a moment, we just sat there in the dim room, the storm still raging outside.{/i}"
                 
+                $ discussed_topics.add("isagani_christmas")
                 jump menu2
             "Go to sleep.":
                 chace "I think I’m gonna sleep. Good night. "
 
+                show isagani C_smile
+
                 isagani "G’night. See you when you wake up. "
+
+                show isagani C_normal
 
                 narrator "{i}I lay there, staring at the ceiling as the storm outside seemed to grow even more ferocious.{/i}"
                 
@@ -935,7 +1082,11 @@ label part1:
 
         narrator "{i}I lied. I didn’t want to air our ugly family drama laundry to him{/i}"
 
+        show isagani C_happy
+
         isagani "Hahaha. It’s just the rain, man. You have to try staying at my house in Boracay once we get there. It rains a lot."
+
+        show isagani C_normal
 
         chace "You live in Boracay island? You have a house there? "
 
@@ -943,15 +1094,27 @@ label part1:
 
         play sound thunder
         
+        show chace CP1_scared
+
         chace "MERCIFUL JESUS!! Oh god… I-I don’t think I’ll ever get used to something like this.  "
+
+        show isagani C_smile
 
         isagani "Hahaha. That’s so cute. Don’t worry, I’m here. You know, I’m actually a pluviophile. "
 
         chace "A pluviophile? "
 
+        show isagani C_normal
+
+        show chace CP1_normal
+
+        show chace CP1_blush
+
         narrator "{i}I asked, a bit surprised by the word. Wait… did he just call me cute? I could feel the heat rising in my cheeks{/i}"
 
         isagani "A pluviophile. It means someone who loves the rain. "
+
+        show chace CP1_normal
 
         isagani "I find the rain calming. There’s something about it, the way it washes everything clean, the sound of it hitting the roof… it’s kinda like white noise."
 
@@ -1100,7 +1263,11 @@ label part2:
 
     isagani "Storm’s still brutal. But we’re leaving soon. "
 
+    show chace CP2_scared
+
     narrator "{i}I blinked, not fully awake but already feeling a knot in my stomach at the thought of heading out into this storm. Before I could say anything, another person stepped in.{/i}"
+
+    show chace CP1_normal
 
     show maja C_normal at midleft 
     show isagani C_normal at center
@@ -1224,7 +1391,7 @@ label part2:
 
     label menu3:
         menu:
-            "Ask if he likes the food here.":
+            "Ask if he likes the food here." if "joonho_food" not in discussed_topics:
                 chace "You guys ever had tuyo before? "
 
                 white "I’ve had it many times while visiting some of the more remote places in the Philippines. I love it. "
@@ -1266,8 +1433,9 @@ label part2:
                 chace "You have a point there. "
 
                 narrator "{i}I take some kangkong and put it in my mouth. Delicious.{/i}"
+                $ discussed_topics.add("joonho_food")
                 jump menu3
-            "Ask about his adventures.":
+            "Ask about his adventures." if "joonho_adventures" not in discussed_topics:
                 narrator "{i}I finished a bite of noodles, my eyes drifting between the White Devil and the cup in front of him.{/i}"
                 
                 chace "So, Mr. White Devil sir, what’s been your craziest adventure while filming? "
@@ -1296,17 +1464,22 @@ label part2:
 
                 white "But that’s the point, isn’t it? No one tunes in to see something safe. They want the thrill. "
 
+                show white C_smile
+
                 narrator "{i}The White Devil smiled as he took another calculated bite of his cup of noodles.{/i}"
 
                 white "The danger. "
+
+                show white
 
                 maja "He’s so cool… *whispering to herself* "
 
                 chace "What was it Maja? "
 
                 maja "N-nothing, kuya.  "
+                $ discussed_topics.add("joonho_adventures")
                 jump menu3
-            "Ask about his plans for Christmas.":
+            "Ask about his plans for Christmas." if "joonho_christmas" not in discussed_topics:
                 chace "So… Mr. White Devil… what are your plans for Christmas?  "
 
                 isagani "Oh yeah that’s right… You doing anything special? "
@@ -1329,11 +1502,14 @@ label part2:
 
                 liang "You should see him on Christmas Day—he’s probably going to be editing videos or catching up on sleep!"
 
+                $ discussed_topics.add("joonho_christmas")
                 jump menu3
             "Continue eating.":
                 narrator "{i}The White Devil took a bite of the boiled egg and the kangkong. He glanced at Maja, giving her an appreciative nod.{/i}"
                 
                 white "These are really good. Amazing. "
+
+                show maja C_blush
 
                 narrator "{i}Maja blushed slightly, trying to hide it by looking down at her cup.{/i}"
                 
@@ -1342,6 +1518,8 @@ label part2:
                 narrator "{i}Maja smiled shyly as he complimented her cooking. I couldn’t help but think to myself, those are just boiled eggs.{/i}"
                 
                 narrator "{i}But Joon-ho’s compliment seemed to mean something to her, so I let it slide, quietly finishing my meal as the rain poured on outside{/i}"
+
+                show maja C_normal
                 
                 narrator "{i}The tuyo was running out, and before I could think about it, Isagani slid some of his onto my plate with a smile.{/i}"
                 
@@ -1371,7 +1549,11 @@ label part2:
 
         show chace CP1_normal at left
         
+        show chace CP2_shy
+
         chace "I’m fine… Was just startled. *nervous chuckle* "
+
+        show chace CP1_normal
 
         maja "So, what are you planning to do when you get to Boracay? "
 
@@ -1433,6 +1615,8 @@ label part2:
 
         isagani "Come on, Chace. It’s time to go. Time to go to Boracay. "
         
+        show chace CP2_sad
+
         narrator "{i}I hesitated, my eyes flicking over to Maja, who was sitting next to me. This was the first time I’d seen her in so many years and we’ll be spending Christmas apart. She met my eyes.{/i}"
     
         maja "You should go. There’s no sense in staying here. You came to see Boracay, right? You deserve to be happy, kuya."
@@ -1440,6 +1624,8 @@ label part2:
         chace "Maja, I- "
 
         maja "It’s okay. We’re adults now, kuya. We’re not kids anymore. Just… go with Isagani. He’ll take care of you. I’ll be fine here. I’m used to it."
+
+        show chace CP1_normal
 
         isagani "You’ll have a little more time to catch up once you’re done with Boracay. You’ll be back here for your homebound flight, right?"
 
@@ -1461,15 +1647,23 @@ label part2:
     
     narrator "{i}Isagani stopped just short of the pier, turning to me with a grin.{/i}"
     
+    show chace CP2_shy
+
     isagani "Ready, Chace? "
 
     chace "*nervous chuckle* Ready as I’ll ever be, I guess. "
+
+    show chace CP1_normal
     
+    show maja C_smile
+
     narrator "{i}Maja stopped a few paces behind us, her arms crossed. I looked at her one more time. She smiled softly.{/i}"
     
     chace "Thanks, Maja. "
 
     maja "Take care, kuya. "
+
+    show maja C_normal
     
     narrator "{i}I tried to swallow the lump forming in my throat. Was that it? Twenty years apart—and this was supposed to be our reunion? Just a few words, a hurried goodbye, and the feeling of leaving her behind, again.{/i}"
     
@@ -1501,7 +1695,11 @@ label part2:
 
     narrator "{i}I turned around, my shoes sinking into the wet ground as I took heavy steps back toward Maja. She was still standing there, arms crossed, watching us.{/i}"
 
+    show isagani C_angry
+
     isagani "Hey! Where are you going? "
+
+    show isagani C_normal
 
     maja "Kuya? What are you doing? "
 
@@ -1529,9 +1727,13 @@ label part2:
     
     white "Do whatever you want. "
 
+    show maja C_smile
+
     narrator "{i}Maja’s face brightened at the idea. The hard mask she had worn since I arrived melted away, and for the first time, she grinned widely.{/i}"
     
     maja "OMG! Okay, wait here. I’ll pack my stuff real quick, kuya! "
+
+    show maja C_normal
 
     narrator "{i}Before I could say anything, she darted back toward the house, her footsteps splashing in the puddles on the ground{/i}"
     
@@ -1642,11 +1844,19 @@ label part3:
 
     narrator "{i}Maja clung to the side of the boat.{/i}"
 
+    show chace CP1_scared
+
     maja "Kuya, are you alright? You seem frightened."
 
     chace "Me? Frightened? No… Pft…"
 
+    show chace CP1_normal
+
+    show maja C_smile
+
     maja "Haha. Don’t worry, kuya. I trust Isagani. He’s the best sailor I know. I wouldn’t come if I didn’t have faith in him."
+
+    show maja C_normal
 
     stop music fadeout 1.0
 
@@ -1706,13 +1916,19 @@ label part3:
 
     show chace CP1_normal at left
 
+    show chace CP1_shy
+
     chace "I, uh—yeah, sorry about that, Liang. My bad."
 
     liang "We're gonna be a meme after this one, man. ‘Two guys get yeeted by the storm.’"
 
+    show chace CP1_normal
+
     narrator "{i}I groaned, wiping some of the rain off my face as the boat finally steadied again. Liang approached the White Devil and both of them did some Q&As from the fans. In this storm? Really?{/i}"
 
     narrator "{i}A few more minutes passed and the coastline of Boracay came into view. The chat was buzzing with excitement as Liang zoomed in on the approaching island, giving the stream a glimpse of the iconic white sand beaches, now blurred by the storm.{/i}"
+
+    show isagani C_happy
 
     isagani "We’re almost there, guys!"
 
@@ -1720,9 +1936,15 @@ label part3:
 
     maja "You’re amazing, Gani!"
 
+    show isagani C_normal
+
     liang "We’re almost there, folks! Just a few more minutes before we arrive at Boracay!"
 
+    show white C_smile
+
     white "Not bad, huh? See? A little storm is no match for us."
+
+    show white
 
     narrator "{i}The boat bumped hard against the dock, jerking us all forward. Isagani called out as he cut the engine.{/i}"
 
@@ -1795,7 +2017,11 @@ label part4:
 
     maja "That was like, the best steering I’ve ever seen. Captain Ga – I meant Isagani, at your service!"
 
+    show isagani C_smile
+
     isagani "Hahaha. Let’s not go overboard here."
+
+    show isagani C_normal
 
     liang "No, seriously. That was wild. Boss didn’t say anything, but trust me, man, he’s impressed."
 
@@ -1803,7 +2029,11 @@ label part4:
 
     show recep_juan normal at right_3 with dissolve
 
+    show recep_juan smiling
+
     recep_juan "Mr. White Devil, sir! We are honored to have you! May I have your full legal name, please?"
+
+    show recep_juan normal
 
     narrator "{i}He leaned casually against the counter, his wet black clothes clinging to him, as he gave the receptionist a sharp look.{/i}"
 
@@ -1811,11 +2041,15 @@ label part4:
 
     narrator "{i}My ears perked up immediately. Hwang Joon-ho. There was something about that name… Something tells me I heard that name already. My mind churned through memories, but nothing clicked.{/i}"
 
+    show recep_juan explaining
+
     recep_juan "Uh, yes, Mr. Hwang, we have the Presidential Suite reserved under your name. For you and Mr. Liang only."
 
     joonho "Just us two?"
 
     recep_juan "Yes, just for you two."
+
+    show recep_juan normal
 
     narrator "{i}Joon-ho exchanged a glance with Liang, who had stepped up beside him.{/i}"
 
@@ -1837,17 +2071,27 @@ label part4:
 
     liang "A premiere or a junior suite would do. Even an executive suite. Anything."
 
+    show recep_juan worried
+
     recep_juan " I-I’m afraid we’re fully booked due to the storm and the holiday season. I'm sorry, sir."
+
+    show chace CP1_shocked
 
     narrator "{i}I shot a glance at Maja, who looked just as shocked as I felt. I had planned for us to stay at a cheaper place down the street, but now—what was this?{/i}"
 
     narrator "{i}Was he seriously offering to book us rooms at one of the most expensive resorts on the island?{/i}"
+
+    show chace CP1_normal
 
     recep_juan " I-I’m really sorry, sir. But there’s nothing I could do. I could recommend some of the other hotels in Boracay."
 
     liang "We understand. Don’t worry. The storm and the holiday season. It’s all good."
 
     joonho "No pressure. If it’s too much trouble, we’ll just have to cancel our reservation. I’m sure we can find somewhere else to stay with our companions."
+
+    show recep_juan normal
+
+    show recep_juan nervous
 
     recep_juan "Y-You’re cancelling your reservation, sir? Please be reminded that your deposit is non-refundable."
 
@@ -1859,9 +2103,15 @@ label part4:
 
     recep_juan " Wait, sir, please! Please wait! Let me check something."
 
+    show recep_juan normal
+
+    show recep_juan smiling
+
     narrator "{i}He tapped furiously on the keyboard, then looked up with a smile.{/i}"
 
     recep_juan "It seems—yes! We’ve had some last-minute cancellations. I can offer you two more rooms after all. I apologize for the confusion, Mr. Hwang."
+
+    show recep_juan normal
 
     narrator "{i}Maja and I exchanged bewildered glances. Even Isagani raised an eyebrow, clearly surprised at how quickly things turned around.{/i}"
 
@@ -1877,23 +2127,37 @@ label part4:
 
     joonho "I think it’ll be best if we all stay here for the night. Don’t worry about the rooms. It’s no big deal."
 
+    show maja C_smile
+
     maja "OMG thank you so much!"
 
     chace "Thanks, Mr. White Devil sir. Really, I appreciate it."
+
+    show maja C_normal
+
+    show white C_smile
 
     joonho "Please, call me Joon-ho. And like I said, no problem."
 
     liang "He doesn’t like being called White Devil by people who know him on a personal level. Or by people who he views as friends or colleagues."
 
+    show white
+
+    show isagani C_smile
+
     isagani "Thank you so much, brother. I appreciate it."
 
     narrator "{i}Joon-ho shrugged, as if it were the most normal thing in the world.{/i}"
+
+    show isagani C_normal
 
     joonho "It’s no problem. We’ll all be staying in the hotel together. Safer this way with the storm and all."
 
     liang "Yey! Let’s all go swimming together! Oh wait… there’s a storm. Never mind. It can wait."
 
     narrator "{i}The receptionist called our attention, handing over our keycards.{/i}"
+
+    show recep_juan explaining
 
     recep_juan "Here are your keycards, sir Hwang and sir Li. Three keycards, to be exact."
 
@@ -1902,6 +2166,8 @@ label part4:
     recep_juan " Two keycards for the two premiere rooms available – Rooms 2014 and 2015. And of course, one keycard for Mr. Hwang and Mr. Liang since they will be staying in the presidential suite."
 
     recep_juan " Each of the premiere rooms has a king-sized bed."
+
+    show recep_juan normal
 
     narrator "{i}I blinked. Two rooms. King-sized beds. My heart skipped a beat as my mind immediately jumped to the assignment of rooms.{/i}"
 
@@ -1925,17 +2191,23 @@ label part4:
 
     liang "Great! Maja here’s your keycard. 2015."
 
+    show maja C_smile
+
     narrator "{i}Maja took her keycard for room 2015 from Liang, twirling it between her fingers.{/i}"
 
     maja "What a lovely keycard. I love the color!"
 
     liang "Umm… Speaking of color. You alright there, Chace? You’re looking a little red."
 
+    show maja C_normal
+
     chace "Am I? I guess... I’m s-still recovering from the boat ride. That storm was intense.."
 
     joonho "You guys should hurry up and get back to your rooms. We need to get changed as soon as possible. We’re still wet."
 
     liang "You three are gonna love the rooms! Premiere suites at Hernan Resort are no joke!"
+
+    call extra_resort_welcome from return_extra_resort_welcome
 
     narrator "{i}As we approached the elevator, the receptionist, along with two other female staff, suddenly broke into a wide grin, their hands clasped together in front of them.{/i}"
 
@@ -2009,11 +2281,19 @@ label part4:
 
     isagani "Let’s change. We shouldn’t stay in these wet clothes any longer."
 
+    show chace CP1_blush
+
     narrator "{i}Isagani pulled his damp shirt over his head. He tossed the shirt onto a nearby chair. I-I-I immediately grabbed my dry stuff from my suitcase and made a quick beeline for the bathroom.{/i}"
 
     chace "S-Sorry… I just needed to use the bathroom real quick! I won’t be long!"
 
+    show isagani C_happy
+
     isagani "Hahaha. It’s alright. I’ll use it after you."
+
+    show isagani C_normal
+
+    show chace CP1_normal
 
     hide isagani 
     show chace CP1_shy at center 
@@ -2031,11 +2311,15 @@ label part4:
     show isagani C_normal at right 
     with dissolve
 
+    show isagani C_smile
+
     narrator "{i}A few minutes later, I emerged from the bathroom, dressed in fresh clothes and feeling a little more composed.{/i}"
 
     narrator "{i}Isagani had already changed into a dry shirt and was lounging on the bed, scrolling through his phone. He patted the other side of the bed. He yawned.{/i}"
 
     isagani "You look tired. We should have a nap."
+
+    show isagani C_normal
 
     narrator "{i}The room grew dim as Isagani flicked off most of the lights, leaving only a soft glow from the bedside lamp.{/i}"
 
@@ -2153,6 +2437,8 @@ label part4:
 
         narrator "{i}She points to the enormous candy canes, ice cream cones, and pastel-colored cupcakes that serve as ornaments for the tree.{/i}"
 
+        show maja C_smile
+
         maja "Candy canes, kuya! And Ice cream and cupcakes! It’s so cute!"
 
         narrator "{i}Peppermint swirls as big as my hands dangle from the tree, while the branches themselves are coated in frosty snow, glimmering under the delicate white lights.{/i}"
@@ -2163,13 +2449,19 @@ label part4:
 
         chace "So… are you going to post those pictures right away or save them for later?"
 
+        show maja C_normal
+
         narrator "{i}She pursed her lips and paused, scrolling through the pictures she’d already taken.{/i}"
 
         maja "Probably later. I need to edit them first, make sure the colors pop. Maybe add a filter or two or something... I also need to look for matching music."
 
+        show maja C_happy
+
         narrator "{i}She points to a gingerbread house at the middle of a Christmas toy village. “We Wish You a Merry Christmas” is being played by a merry-go-round Christmas toy.{/i}"
 
         maja "Kuya, look! It’s a Christmas village! And that song! Oh god it’s so lovely!"
+
+        show maja C_normal
 
         menu:
             "Sing the song.":
@@ -2177,9 +2469,13 @@ label part4:
 
                 chace "We wish you a merry Christmas, We wish you a merry Christmas, We wish you a merry Christmas, And a Happy New Year"
 
+                show maja C_smile
+
                 maja "OMG, kuya! I love it! We should go caroling one time!"
 
                 chace "Yeah. We used to sing it all the time during Christmas. It brings back a lot of memories. Fond ones."
+
+                show maja C_normal
 
                 maja "Maybe we can have the gang sing it! All of us! While wearing matching Christmas outfits!"
 
@@ -2212,9 +2508,13 @@ label part4:
 
             chace "You know, I’m kind of impressed by this place. It feels like they turned the whole lounge into a literal –"
 
+            show maja C_smile
+
             maja "Like a literal Candy Wonderland! Hahaha!"
 
             chace "Well, I guess that IS the theme, right?"
+
+            show maja C_normal
 
             maja "Kuya, look! It’s a tin can!"
 
@@ -2272,9 +2572,13 @@ label part4:
 
             chace "Don’t stress. We’ll be on time. Just don’t get lost looking at candies or gingerbread houses again."
 
+            show maja C_smile
+
             narrator "{i}Maja rolled her eyes and laughed. She stuck her tongue out.{/i}"
 
             maja "Hahahaha! Whatever, kuya."
+
+            show maja C_normal
 
             narrator "{i}With that, she slipped into her room, and I entered mine.{/i}"
 
@@ -2349,9 +2653,13 @@ label part4:
 
         chace "I guess. I'm more of a... twink."
 
+        show isagani C_smile
+
         isagani "A twink? I don’t know what that is but, come on. Let’s do a set together."
 
         narrator "{i}He smiled, motioning for me to join him at one of the machines. I hesitated for a moment, watching as he effortlessly lifted a set of weights.{/i}"
+
+        show isagani C_normal
 
         menu:
             "Join him.":
@@ -2365,9 +2673,13 @@ label part4:
 
                 isagani "Just take it slow. Don’t worry. Take it one step at a time."
 
+                show chace CP1_blush
+
                 narrator "{i}I looked up at him, and for a second, our eyes met. Something about the way he was looking at me made my heart race.{/i}"
 
                 chace "I… okay. Thanks."
+
+                show chace CP1_normal
 
                 isagani "Just adjust it like this… And then hold it like that…"
 
@@ -2382,7 +2694,11 @@ label part4:
 
                 isagani "No worries. You can watch me if you like."
 
+                show chace CP1_smile
+
                 narrator "{i}Isagani effortlessly lifted a set of weights for some time. I smiled. Something about the way he was looking at me made my heart race.{/i}"
+
+                show chace CP1_normal
 
                 narrator "{i}After some time, he sat on the bench, catching his breath.{/i}"
                 jump common_menu4_choice2
@@ -2398,9 +2714,13 @@ label part4:
 
             chace "Now that you mention it, he called me again a while ago."
 
+            show isagani C_smile
+
             narrator "{i}Isagani chuckled, opening his eyes to look at me.{/i}"
 
             isagani "Sounds like we both need a break."
+
+            show isagani C_normal
 
             chace "We both needed Boracay. Who knew?"
 
@@ -2524,6 +2844,8 @@ label part4:
 
         chace "Really? That’s good news!"
 
+        show chace CP2_normal
+
         narrator "{i}I sat down beside him on another chair, folding my arms and copying Joon-ho’s pose.{/i}"
 
         narrator "{i}We were quiet for a few moments, just listening to the sound of the storm—thunder cracking in the distance, the relentless rhythm of the rain pounding against the pavement.{/i}"
@@ -2537,6 +2859,8 @@ label part4:
         narrator "{i}Joon-ho glanced down at his empty cup, he tilted his head toward me.{/i}"
 
         joonho "I’m out of coffee. You wanna go grab another one with me?"
+
+        show chace CP1_normal
 
         chace "Another cup of coffee? But aren’t we going to the buffet soon? I’m sure they can serve coffee there too. I heard they use premium coffee beans and-"
 
@@ -2621,15 +2945,23 @@ label part4:
 
                 play sound thunder
 
+                show chace CP2_smile
+
                 chace "Wait, we’re getting coffee... for 20 pesos?"
 
                 narrator "{i}I’m still kind of amazed. Back home, that would barely cover the tax. Yikes. IRS.{/i}"
 
                 joonho "Yes. 20 pesos. Many Filipinos use this. Inexpensive yet good coffee. Kapeng Vendo, maa-asahan ng Pilipino."
 
+                show chace CP1_normal
+
+                show chace CP1_smile
+
                 narrator "{i}I chuckled. He’s quoting the tagline from the old machine’s front display, giving it a little flair. I lean in closer as he presses another button, and the machine whirs louder.{/i}"
 
                 narrator "{i}The small plastic nozzle drips out the coffee into the thin, white cup below. No fancy espresso shots, no milk frothing. Just straight-up coffee.{/i}"
+
+                show chace CP1_normal
 
                 narrator "{i}The aroma hits me first—earthy, kind of nutty. It's simple, but it works. He hands me the steaming cup, the warmth instantly warming my hands from the chilly storm.{/i}"
 
@@ -2637,9 +2969,13 @@ label part4:
 
                 joonho "It’s nothing fancy, but it does the job. Hot coffee."
 
+                show white C_smile
+
                 narrator "{i}He smiled, taking his own cup from the machine. Café Au Choco.{/i}"
 
                 joonho "You’ll learn to appreciate the little things like this when you’re stuck in places like this. Cheers, Chace."
+
+                show white
 
                 narrator "{i}I take a sip. It’s not gourmet, but it’s not bad either—just a solid, comforting, a little-too-sweet coffee. And for that price? Honestly, I’m impressed.{/i}"
 
@@ -2689,7 +3025,11 @@ label part4:
 
         "-RING-"
 
+        show chace CP1_sleeping
+
         chace "H-Hello? Who is this? *sleepy*"
+
+        show chace CP1_normal
 
         liang "Chace! It’s Liang. Dude, are you still sleeping? You’ve got like ten minutes to get ready! Dinner’s at 7."
 
@@ -2904,7 +3244,15 @@ label part4:
 
     narrator "{i}Liang and Perla took their seats at the table with us. Perla sat across from me, and I noticed she had a slightly curious smile as she looked around at the group.{/i}"
 
+    show chace CP1_blush
+
+    show isagani C_smile
+
     narrator "{i}Joon-ho seemed relaxed, though his focus was already on the food, while Isagani flashed me a smile, making me blush. Maja was busy taking pics of the food.{/i}"
+
+    show isagani C_normal
+
+    show chace CP1_normal
 
     narrator "{i}The buffet had an impressive spread—seafood, roasted meats, fresh vegetables, and Filipino specialties that made my mouth water.{/i}"
 
@@ -2968,9 +3316,13 @@ label part4:
 
     chace "Careful, Isagani. We need to save some so we can go back for another round."
 
+    show isagani C_smile
+
     isagani "Hahaha! I can’t help it! It’s just hard to choose just one thing."
 
     "{i}We walked together to the salad bar, where I noticed a small display of fresh fruits: dragon fruit, mango, and papaya, along with a selection of cheese. I bumped into Maja, who was already getting dessert.{/i}"
+
+    show isagani C_normal
         
     show isagani C_normal at center with move
 
@@ -2978,7 +3330,11 @@ label part4:
 
     isagani "Dessert, girl? Already?"
 
+    show maja C_smile
+
     maja "Haha don’t judge me, Isagani. Ooh… wait! They just refilled the rainbow sprinkles! I better go get some before someone gets all of it!"
+
+    show maja C_normal
 
     hide maja with dissolve
 
@@ -3006,11 +3362,19 @@ label part4:
 
     isagani "Oh, I haven’t told you about him yet. He’s in charge of the orphanage I grew up in. He’s pretty much been like a father to me but that’s not why I call him Father Alon. He’s a priest as well."
 
+    show chace CP2_sad
+
     chace "I didn’t know you were an orphan, Isagani."
+
+    show isagani C_smile
 
     isagani "Really? I was! Hahaha. I grew up in the orphanage in Caticlan! You know, the place where you landed?"
 
     narrator "{i}The warmth in his voice surprised me. I had never heard him speak about this side of his life before. I paused for a second, then lowered my voice to match his.{/i}"
+
+    show isagani C_normal
+
+    show chace CP1_normal
 
     chace "Wait, did you grow up with Maja in the orphanage? Does Maja know him too?"
 
@@ -3018,11 +3382,15 @@ label part4:
 
     isagani "But we were close. Very close. Even back then. We still kept in contact even after she was adopted. I mean I was there when her foster father died."
 
+    show isagani C_sad
+
     isagani "Don’t tell her, but I still keep in contact with Father Alon. She thinks I’ve moved on, but… well, he’s family. He’ll always be a part of my life."
 
     narrator "{i}Isagani smiled sadly, a faraway look in his eyes.{/i}"
 
     chace "I won’t say anything. I promise. But why don’t you want her to know?"
+
+    show isagani C_normal
 
     isagani "I think she just needs to feel like she’s moved on from all of that Mateo stuff. She’s built her life, you know? I know what happened between you and her."
 
@@ -3036,11 +3404,15 @@ label part4:
 
     isagani "I love Maja too. She’s like family to me. I was there when she told me she felt like a girl. I was there when she told me her new name was gonna be Maja."
 
+    show isagani C_happy
+
     narrator "{i}He laughs, pointing to the dessert section. There was a tray filled with Maja Blanca.{/i}"
 
     isagani "Hahaha. I was like: you’re gonna be a damn pudding?"
 
     narrator "{i}I couldn’t help but admire how open Isagani was being. For someone who usually kept things light, this was a rare glimpse into his personal life, and I felt honored to hear it.{/i}"
+
+    show isagani C_normal
 
     chace "I appreciate you opening up to me, Isagani. It’s nice that you still keep in touch. And I promise that I won’t say a word to Maja."
 
@@ -3060,9 +3432,13 @@ label part4:
 
     narrator "{i}Isagani and I ate our food. Oh god. This… is… heaven.{/i}"
 
+    show isagani C_smile
+
     isagani "Already thinking about getting seconds? Hahaha!"
 
     narrator "{i}As we continued to eat, the others returned from getting their plates. Liang and Perla took their seats, and Liang gestured toward his sister.{/i}"
+
+    show isagani C_normal
 
     hide chace CP1_normal
     hide isagani C_normal
@@ -3154,9 +3530,13 @@ label part4:
 
     perla "AHHH!!"
 
+    show isagani C_smile
+
     narrator "{i}Joon-ho and Maja just sat there unfazed, watching us with amused expressions. Isagani was holding a chuckle. Joon-ho arched an eyebrow, sipping his drink like nothing had happened.{/i}"
 
     joonho "You three done screaming, or should we wait for another one?"
+
+    show isagani C_normal
 
     maja "You guys are way too jumpy…"
 
@@ -3175,11 +3555,15 @@ label part4:
     show recep_juan normal
     with dissolve
 
+    show recep_juan sad
+
     recep_juan "Attention all guests, we would like to inform you that the severe weather conditions will persist through tomorrow."
 
     recep_juan "For everyone’s safety, we advise everyone to refrain from swimming on the beach. We recommend staying indoors."
 
     recep_juan "Please feel free to avail of our room service, which will be available 24/7 throughout the storm. Thank you for your understanding, and we hope you enjoy your stay at Hernan Resorts."
+
+    show recep_juan normal
 
     hide recep_juan normal
     show chace CP1_normal at left_1
@@ -3230,11 +3614,19 @@ label part4:
 
     chace "Yeah, I bet. You’ve been steering the boat, running around the resort, and dealing with us. Impressive you’re still standing."
 
+    show isagani C_smile
+
     narrator "{i}Isagani chuckled, giving me a lazy smile as he nudged me lightly.{/i}"
 
     isagani "Yeah, well, someone had to keep things under control. Plus, I didn’t spend most of the day napping like you."
 
+    show isagani C_normal
+
+    show maja C_happy
+
     maja "Hahaha! He got you there, kuya!"
+
+    show maja C_normal
 
     narrator "{i}We reached the door to our room, and Isagani swiped the keycard, the door clicking open.{/i}"
 
@@ -3278,11 +3670,15 @@ label part4:
 
     narrator "{i}I groaned inwardly, rubbing my temple. Of course, he wouldn’t leave me ne. This is Derek we’re talking about.{/i}"
 
+    show chace CP2_angry
+
     narrator "{i}I felt the familiar tug of frustration and guilt. It wasn’t like I didn’t know my responsibilities. But I had a life outside of work, and I needed to remind myself of that.{/i}"
 
     narrator "{i}I looked over at Isagani, still peacefully asleep, the rise and fall of his chest steady and calm.{/i}"
 
     narrator "{i}Just as I was about to dive deeper into my thoughts, my phone buzzed with a voicemail notification. Derek. Great.{/i}"
+
+    show chace CP1_normal
 
     derek "Hey, Chace. My man! Our star performer! I know you’re on holiday and all, and it’s probably fun and exciting in Boracay and all, but let’s not forget that it’s only a holiday."
 
@@ -3340,11 +3736,15 @@ label part5:
     show white at right 
     with dissolve
 
+    show maja C_annoyed
+
     maja "Come on, Kuya! We’re going to miss breakfast!"
 
     isagani "Chace? Chaaaaaceee…"
 
     chace "F-Five more minutes… Zzzzz…"
+
+    show maja C_normal
 
     liang "Is he always this heavy a sleeper?"
 
@@ -3362,13 +3762,21 @@ label part5:
 
     show chace CP1_normal at left 
 
+    show white C_smile
+
     narrator "{i}Everyone around me burst into laughter. Joon-ho stood at the foot of the bed, his arms crossed, a smirk on his face. He has a water jug on his hand.{/i}"
 
     liang "You were dead asleep, man. And you had Reflection Link still open! I didn’t know you were into visual novels like that."
 
     joonho "I finished that game years ago."
 
+    show white
+
+    show maja C_happy
+
     maja "OMG! I love Reflection Link! My fave is April! She’s so stunning! Oh my god, you’ve gotta get to the part where—"
+
+    show maja C_normal
 
     chace "No spoilers! NO! SPOILERS! Also, why are you guys inside our room?"
 
@@ -3380,6 +3788,8 @@ label part5:
 
     narrator "{i}The sun is shining… I blinked again, harder this time.{/i}"
 
+    show chace CP2_shocked
+
     chace "Wait… what? The sun is shining? Wasn’t it supposed to keep raining?"
 
     narrator "{i}Joon-ho shrugged nonchalantly, spinning the handle of his water jug with his right finger.{/i}"
@@ -3387,6 +3797,8 @@ label part5:
     joonho "Weather can be very hard to predict. But it might rain again later, so if you want to swim, now’s the time."
 
     chace "Swim? But… I thought we were going to wait it out."
+
+    show chace CP1_normal
 
     joonho "Change of plans. Since the storm let up, we’re hitting the beach before the rain decides to make a comeback."
 
@@ -3402,9 +3814,13 @@ label part5:
 
     narrator "{i}The thought of swimming in the warm sun and enjoying the beach was exactly the kind of escape I needed.{/i}"
 
+    show chace CP2_normal
+
     narrator "{i}I sighed dramatically, then swung my legs over the side of the bed.{/i}"
 
     chace "Fine, fine. I’ll be down in five minutes."
+
+    show chace CP1_normal
 
     joonho "Good. Because we’re not saving you any food if you’re late."
 
@@ -3488,11 +3904,19 @@ label part5:
     show liang at right 
     with dissolve
 
+    show maja C_happy
+
     narrator "{i}The little bot beeped cheerfully as it rolled over to the omelette station. Maja giggled.{/i}"
 
     maja "Kitakits? Hahaha. Oh god. They really went all out with him!"
 
+    show maja C_normal
+
+    show isagani C_happy
+
     isagani "Hahaha! That is so cool!"
+
+    show isagani C_normal
 
     chace "Kitakits? What’s that?"
 
@@ -3581,11 +4005,15 @@ label part5:
 
     chace "No… I ordered two. It wasn’t so busy when I first got there, but then the floodgates opened. I barely escaped."
 
+    show maja C_annoyed
+
     narrator "{i}Maja sighed, watching the line grow even longer.{/i}"
 
     maja "Great. Now I want an omelette too, but there’s no way I’m waiting in that line."
 
     joonho "Tsk. We should’ve gone earlier."
+
+    show maja C_normal
 
     liang "Maybe we could sneak in later when it dies down?"
 
@@ -3679,7 +4107,11 @@ label part5:
 
             show chace CP1_shy at left
 
+            show maja C_smile
+
             narrator "{i}Isagani gives me a hug before digging in the omelette. I blush. Maja giggles.{/i}"
+
+            show maja C_normal
 
             maja "*giggles* On second thought, yeah. I had no chance."
 
@@ -3735,7 +4167,11 @@ label part5:
 
             isagani "That does make a lot of sense. Yeah, I agree."
 
+            show white C_smile
+
             joonho "I’m not one to turn down food. Thanks, Chace."
+
+            show white
 
             hide chace CP1_normal at left
             hide isagani C_normal at midleft
@@ -3767,9 +4203,13 @@ label part5:
 
             liang "Nah, I’ll pass, boss. I’ll just hit the omelette station tomorrow before anyone else wakes up."
 
+            show white C_smile
+
             narrator "{i}Joon-ho smiled as he passed a slice to Maja and another to Isagani.{/i}"
 
             maja "Mmm, this is so good!"
+
+            show white
 
             isagani "Definitely worth it. No wonder the line goes for so long!"
 
@@ -3779,11 +4219,15 @@ label part5:
             $maja_rel-=1
             $isagani_rel-=1
 
+            show chace CP1_smile
+
             narrator "{i}I gobbled up the omelette before anyone got a chance to speak. Delicious! No wonder people were lining up for this!{/i}"
 
             narrator "{i}I smiled at all of my friends. Unfortunately, all of them were shocked.{/i}"
 
             joonho "That all for you, Chace fella?"
+
+            show chace CP1_normal
 
             hide chace CP1_normal at left
             hide isagani C_normal at midleft
@@ -3793,7 +4237,11 @@ label part5:
             show bebot normal
             with dissolve
 
+            show bebot talking
+
             bebot "As my friend Grim Ace once said: Friendo! Has gluttony too breached the depths of thy soul?"
+
+            show bebot normal
 
             jump common5
 
@@ -3933,6 +4381,8 @@ label part5:
 
     narrator "{i}We dove into the ocean, and instantly, the cool water washed away the heat of the day.{/i}"
 
+    show chace SP1_happy
+
     narrator "{i}We swam for what felt like hours, racing each other through the water, laughing as we kicked up waves.{/i}"
 
     narrator "{i}I challenged Isagani to a race, and though I tried my hardest, he beat me by a few strokes every time, his long arms cutting through the water effortlessly.{/i}"
@@ -3940,6 +4390,8 @@ label part5:
     chace "Oh god… You’re so fast, Isagani!"
 
     isagani "I was raised here, Chace! You can’t beat me!"
+
+    show chace SP1_normal
 
     joonho "Not if I can. I’ll raise you, brother."
 
@@ -3949,13 +4401,19 @@ label part5:
 
     liang "H-hey!! No fair! That’s two against one!!"
 
+    show perla S_wink
+
     perla "Sorry, bunso! You shouldn’t have messed with me!!"
+
+    show perla S_normal
 
     maja "Hahaha get a taste of girl power!!"
 
     liang "W-Waahhh!!! I think I swallowed some seawater!!"
 
     narrator "{i}The beach echoed with our laughter and shouts as we enjoyed the perfect day.{/i}"
+
+    call extra_sandcastle from return_extra_sandcastle
 
     stop music fadeout 1.0
 
@@ -3985,9 +4443,13 @@ label part5:
 
     chace "Oh, I’m in! What flavors do you have?"
 
+    show perla S_wink
+
     perla "Classic pearl, taro, matcha, brown sugar, you name it. I'll make sure to hook you up with something good."
 
     perla "Or… I can whip up something special! Something new!"
+
+    show perla S_normal
 
     isagani "Sounds perfect! Definitely need a cold drink after all this swimming."
 
@@ -4068,6 +4530,8 @@ label part5:
 
     chace "We were like a team, you know? Mom, Dad, and me. I could talk to them about anything, and they were the kind of parents who supported me through everything—school, my career, everything."
 
+    show chace SP1_sad
+
     chace "But... they never told me why they left Maja. I was there. We left her on Christmas day. I just promised her that we’ll always be together."
 
     chace "There was a fight between the two of them… Something about another family. And then we left for the States. I-I remember seeing Maja crying as we left her."
@@ -4083,6 +4547,8 @@ label part5:
     narrator "{i}My hands dug into the sand, and I stared at the grains slipping through my fingers.{/i}"
 
     chace "But they’re gone now, and I’ll never get the answers from them. They-"
+
+    show chace SP1_normal
 
     narrator "{i}Perla came over, interrupting the moment with a cheerful smile.{/i}"
 
@@ -4114,6 +4580,8 @@ label part5:
 
     isagani "Yikes. That guy sucks."
 
+    show chace SP1_sad
+
     chace "Anyway, I remember getting a call from them just a day before it happened. They told me they were going to the cabin up north, like we always did."
 
     chace "It was supposed to be a quiet holiday getaway, just the three of us. I was planning to join them later."
@@ -4137,6 +4605,8 @@ label part5:
     isagani "I’m so sorry. I didn’t know it was that bad. I can’t imagine how hard that must’ve been for you."
 
     chace "it’s strange, you know? They were such a big part of Christmas for me. Every year, we’d decorate the house together, put up the tree, and do all the things that made the holidays feel magical."
+
+    show chace SP1_normal
 
     chace "Now, everything just feels... empty without them."
 
@@ -4238,9 +4708,13 @@ label part5:
 
     narrator "{i}He flexed his arm slightly, not really showing off but just making his point. He took another sip.{/i}"
 
+    show chace SP1_blush
+
     narrator "{i}I blushed. Hide it Chace, damn it!{/i}"
 
     isagani "Too much sugar, bad for the muscles. I’m more of a savory guy."
+
+    show chace SP1_normal
 
     chace "Seriously? Halo-halo is another gem of Filipino food!"
 
@@ -4252,17 +4726,25 @@ label part5:
 
     liang "Joon, hey! C’mon!"
 
+    show perla S_wink
+
     perla "Hahahaha! He’s got you, bro!"
+
+    show perla S_normal
 
     maja "Well, I think kuya’s got a point. I suppose we can at least try the halo-halo dessert later. Since kuya’s here."
 
     isagani "Yeah. I won’t take a bite. But I’ll be there."
+
+    show chace SP1_smile
 
     narrator "{i}I laughed, raising my cup in a mock toast.{/i}"
 
     chace "To Filipino culture!!"
 
     allChara "To Filipino culture!"
+
+    show chace SP1_normal
 
     narrator "{i}After finishing our drinks, Isagani put his arm around Joon-ho and Liang.{/i}"
 
@@ -4352,15 +4834,23 @@ label part5:
 
     show perla S_normal at left with dissolve
 
+    show recep_juan nervous
+
     perla "Oh, wow. Thank you, but I’m not a guest here—"
 
     recep_juan "N-No, it’s fine, ma’am. As long as you’re with Mr. Joon-ho, you’re more than welcome. Anything for his, uh, company."
+
+    show recep_juan normal
 
     show white S_normal at right
 
     joonho "Can you bring some rice? My friend’s phone took a hit from the rain."
 
+    show recep_juan smiling
+
     recep_juan "Of course, sir! I’ll arrange it right away. Please give me just a few moments."
+
+    show recep_juan normal
 
     hide recep_juan normal
     show chace SP1_normal at left_1
@@ -4445,9 +4935,13 @@ label part5:
 
     isagani "Morning, sunshine. Or, well, afternoon. *grunts*"
 
+    show chace CP1_sleeping
+
     narrator "{i}I stretched my arms above my head.{/i}"
 
     chace "*yawns* You're making me feel lazy. You’ve been up long?"
+
+    show chace CP1_normal
 
     isagani "Not too long. Figured I’d make the most of the time that we have here. According to the news, the storm will last all night until tomorrow."
 
@@ -4517,6 +5011,8 @@ label part5:
 
     chace "Absolutely. Besides, I don’t think we’re going anywhere in this storm."
 
+    call extra_rainy_hotel_evening from return_extra_rainy_hotel_evening
+
     narrator "{i}I booted up my laptop, ready to dive back into Reflection Link, the visual novel I hadn’t finished yet. Since the others will be busy all night, might as well have an all-night gaming session.{/i}"
 
     isagani "That again, huh? You're going to play all night?"
@@ -4575,11 +5071,15 @@ label part5:
 
     derek "Chace! I can’t breathe! If you don’t answer, I’ll—wait, I’m going to get my car keys. I’m coming to Boracay right now! I can’t take this anymore! Just—please—call me back! I’m freaking out!"
 
+    show isagani C_smile
+
     narrator "{i}As the last message ended, I looked over at Isagani, who was laughing.{/i}"
 
     isagani "That dude. Oh man. Should we really be concerned?"
 
     chace "I think I need to call him back before he actually does come here. But honestly, what a drama queen!"
+
+    show isagani C_normal
 
     narrator "{i}I dialed Derek’s number, rolling my eyes as the phone rang. Isagani glanced at me, raising an eyebrow.{/i}"
 
@@ -4595,6 +5095,8 @@ label part5:
 
     narrator "{i}I blinked, still thrown off by how he brushed past the whole mini-meltdown.{/i}"
 
+    show chace CP2_angry
+
     chace "Right, the project. You mentioned that like... several times. I’m on vacation. You do remember that, right?"
 
     derek "I was hoping you could just take a quick look at it. There’s a couple of things I need your input on. You’re still in front of your laptop, right? It’s nothing big, I swear."
@@ -4606,6 +5108,8 @@ label part5:
     derek "Deal, deal, deal! You’re a lifesaver, Chace. Oh god. Did you hear that Liz? Chace is going to fix your mess you godda-"
 
     chace "Derek, seriously—next time, just... relax. I’m fine, and the world won’t end because I’m on holiday."
+
+    show chace CP1_normal
 
     derek "I know! I know! No worries!"
 
@@ -4809,9 +5313,13 @@ label part6:
 
     derek "Yes yes yes!! Ohhh I’ll do so much more than that! I could kiss you! I could kiss you!!"
 
+    show chace CP1_angry
+
     chace "WHAT? Hell no! Will you just leave me alone?! No more emergency calls, man."
 
     chace "No more work. Just... let me have my vacation."
+
+    show chace CP1_normal
 
     derek "I promise. No more calls. You’ve earned this, and then some. Oh man… The boss is gonna love this. Just you wait, I tell you!"
 
@@ -4909,9 +5417,13 @@ label part6:
 
     liang "Nice! You should totally join, then! It’s an invitation from Isagani, after all! Better hurry before he thinks you’re bailing."
 
+    show chace CP1_blush
+
     narrator "{i}I felt my cheeks flush at the thought.{/i}"
 
     chace "H-He invited all of us?"
+
+    show chace CP1_normal
 
     liang "Yeah, he did! Apparently, he’s been called for a gig! One of them called in sick, apparently."
 
@@ -4927,9 +5439,13 @@ label part6:
 
     liang "To the Wave Bar! Isagani said he’s going to be dancing!"
 
+    show chace CP2_shocked
+
     chace "Dancing? I didn’t know Isagani could dance."
 
     joonho "Neither did we. I was honestly surprised. Who knew?"
+
+    show chace CP1_normal
 
     narrator "{i}I quickly changed into my swimsuit. After a few minutes, Maja popped back out wearing her swimsuit.{/i}"
 
@@ -4976,7 +5492,11 @@ label part6:
 
     chace "Hey, Perla! Yeah, I just finished it. It’s officially my vacation now."
 
+    show perla S_wink
+
     perla "Congrats! I’m so proud of you!"
+
+    show perla S_normal
 
     liang "Working non-stop for seven days! Talk about boring. Makes me want to order a drink right about now."
 
@@ -5215,9 +5735,13 @@ label part6:
 
     isagani "Wait, this is durian, isn’t it?"
 
+    show perla S_sad
+
     perla "Liang, I told you nobody would like the durian shake. You wouldn’t listen!"
 
     liang "What? You afraid of a little durian? Thought you could handle the heat, Isagani!"
+
+    show perla S_normal
 
     narrator "{i}Isagani shook his head, smiling but still eyeing the shake warily.{/i}"
 
@@ -5252,6 +5776,8 @@ label part6:
     maja "Kuya Chace is officially on vacation!"
 
     chace "Yeah, it’s finally done. No more coding for a while."
+
+    call extra_wave_club_encore from return_extra_wave_club_encore
 
     liang "Now that you’re free, we should hit the beach! Night swim, anyone?"
 
@@ -5483,11 +6009,15 @@ label part6:
 
             narrator "{i}As Joon-ho stepped toward the pool, Maja jumped in first, pulling him along with her. They both hit the water with a double splash, sending waves everywhere.{/i}"
 
+            show chace SP1_happy
+
             narrator "{i}Isagani and I exchanged amused glances before laughing again.{/i}"
 
             joonho "You’re all crazy."
 
             chace "Look who’s talking, Joon-ho! Hahaha!"
+
+            show chace SP1_normal
             
             jump common6
         "Invite Maja to do a cannonball.":
@@ -5555,6 +6085,8 @@ label part6:
 
             narrator "{i}Without giving anyone a heads-up, I took a step back and sprinted towards the pool’s deep end.{/i}"
 
+            show chace SP1_happy
+
             chace "I don’t know about you guys, but… CANNONBALL!"
 
             narrator "{i}I shouted at the top of my lungs, leaping into the air. I tucked my knees up tightly, just like when I was a kid, and launched myself as high as I could.{/i}"
@@ -5564,6 +6096,8 @@ label part6:
             liang "Dude! You just went for it, huh? Not even a second thought!"
 
             perla "Someone’s in the mood to swim."
+
+            show chace SP1_normal
 
             narrator "{i}Isagani laughed, clapping his hands.{/i}"
 
@@ -5577,7 +6111,11 @@ label part6:
 
             maja "Really, kuya? You couldn’t wait for us? Now look at you, soaked all alone."
 
+            show chace SP1_happy
+
             chace "Come on, you guys! The water's perfect!"
+
+            show chace SP1_normal
 
             narrator "{i}The three of them took a step back in unison, their eyes locked on the deep end of the pool.{/i}"
 
@@ -5736,9 +6274,13 @@ label part6:
     show isagani S_normal at right_3
     with dissolve
 
+    show chace SP1_smile
+
     chace "Are you kidding? That song was beautiful, man. We’re all super proud of you."
 
     joonho "Yeah, dude. That was a solid performance. You’ve got real talent."
+
+    show chace SP1_normal
 
     hide chace SP1_normal 
     hide maja S_normal 
@@ -5910,6 +6452,8 @@ label part6:
 
     narrator "{i}Perla and Keef laughed.{/i}"
 
+    call extra_poolside_eggnog from return_extra_poolside_eggnog
+
     hide keef
     show chace SP1_normal at left_1
     show maja S_normal at left_2
@@ -5977,7 +6521,11 @@ label part7:
 
     chace "They’re probably still sleeping. Isagani’s still here counting sheep."
 
+    show maja C_smile
+
     maja "Hahaha. Classic Gani. B-By the way…"
+
+    show maja C_normal
 
     narrator "{i}I yawned again. I need some coffee to function better. Ugh.{/i}"
 
@@ -6021,7 +6569,11 @@ label part7:
 
     show noel at center with dissolve
 
+    show noel confused
+
     noel "Maja?"
+
+    show noel
 
     narrator "{i}A warm smile spread across his face. He had short black hair, a lean build, and wore a name tag that read Noel.{/i}"
 
@@ -6039,6 +6591,8 @@ label part7:
 
     play music maja_theme
 
+    show maja C_happy
+
     narrator "{i}A fitting name for the season, I thought. Maja's eyes lit up too.{/i}"
 
     maja "Noel! Oh my God, it's been so long!"
@@ -6048,6 +6602,8 @@ label part7:
     noel "I never thought I'd see you here! It's been a year already!"
 
     maja "Small world! I didn’t know you work here!"
+
+    show maja C_normal
 
     noel "I’ve been working here since last year! You know, I run into Isagani from time to time. He would always come by here when he has the time."
 
@@ -6147,6 +6703,8 @@ label part7:
 
     chace "Do you think you’ll ever ask him?"
 
+    show maja C_sad
+
     narrator "{i}She shrugged, her shoulders tense.{/i}"
 
     maja "I did… He never answered me. I remember asking him before."
@@ -6154,6 +6712,8 @@ label part7:
     maja "Even if I cried, but he would never answer."
 
     narrator "{i}The weight of her words hung between us. There was silence. The only sound was the warm relaxing music that the café’ plays.{/i}"
+
+    show maja C_normal
 
     stop music fadeout 1.0
 
@@ -6247,15 +6807,23 @@ label part7:
 
             chace "This is pretty good, huh?"
 
+            show maja C_smile
+
             narrator "{i}She nodded and smiled.{/i}"
 
             maja "Yeah, it’s good, kuya. Thank you so much for bringing me here. I appreciate it."
 
             narrator "{i}Maja and I continued to talk about the food. No wonder this place is so popular.{/i}"
 
+            show maja C_normal
+
+            show maja C_sad
+
             narrator "{i}By the time we finished our meal, Maja stood up and looked around for Noel. She looked sad.{/i}"
 
             manager "Oh? You looking for Noel? He’s not here. He took his lunch break. Kid was hungry."
+
+            show maja C_normal
 
             chace "Oh. So he hasn’t eaten yet?"
 
@@ -6314,7 +6882,11 @@ label part7:
 
             maja "Ooh Noel! So tell me more! Do you remember the time when you, me and Maloi were-"
 
+            show maja C_happy
+
             narrator "{i}Maja and Noel began reminiscing about their time at the orphanage experiences, sharing stories that made them both laugh and occasionally tear up.{/i}"
+
+            show noel smug
 
             noel "Remember when Father Alon made Isagani lead the prayer right before the anime we were always watching?"
 
@@ -6324,9 +6896,13 @@ label part7:
 
             noel "Our Father who art in heaven holy be your name, your kingdom come *fast*"
 
+            show noel
+
             maja "Hahahaha! Like that! Like that! OMG! Hahaha!"
 
             noel "Hahaha! Oh man."
+
+            show maja C_normal
 
             narrator "{i}I chuckled. I feel like I learned something new about Isagani right about now.{/i}"
 
@@ -6338,9 +6914,13 @@ label part7:
 
             noel "Thanks again for inviting me to join you guys. It’s been really nice catching up."
 
+            show maja C_smile
+
             maja "Thank you, Noel. I’m soooo happy to see you again!"
 
             narrator "{i}Maja and Noel hugged each other tightly.{/i}"
+
+            show maja C_normal
 
             noel "So will I see you at the Christmas outreach tomorrow?"
 
@@ -6814,6 +7394,8 @@ label part7:
 
     narrator "{i}I sighed and sat beside him, letting the sound of the waves soothe me for a moment before I spoke.{/i}"
 
+    show chace SP1_sad
+
     chace "I don’t even know if I want to know why Mom and Dad left Maja here in the Philippines."
 
     chace "I mean, at first I want to know. But now…"
@@ -6830,6 +7412,8 @@ label part7:
 
     narrator "{i}Isagani shifted closer, his leg brushing against mine. He looked into my eyes.{/i}"
 
+    show chace SP1_normal
+
     isagani "I understand. But protecting her from the truth… it’s not always the same as protecting her. She’s strong, Chace. Ever since we’ve been together at the orphanage. I know she’s strong."
 
     narrator "{i}I looked at him, my heart pounding in my chest. There was something about the way he was looking at me. I couldn’t help but blush.{/i}"
@@ -6844,9 +7428,13 @@ label part7:
 
     isagani "And you’re not in this alone, okay?"
 
+    show chace SP1_blush
+
     narrator "{i}My heart fluttered at his words, and I felt a blush creeping into my cheeks. His presence, his warmth—it was overwhelming… in the best way of course.{/i}"
 
     narrator "{i}The lagoon was beautiful. The color of the water was soothing.{/i}"
+
+    show chace SP1_normal
 
     narrator "{i}Also, I can hear the waves from the ocean… All white noise. The waves crashing.{/i}"
 
@@ -6904,6 +7492,8 @@ label part7:
 
     narrator "{i}Mr. Keef stifled another chuckle.{/i}"
 
+    show keef S_happy
+
     keef "Too long… Tsk tsk. I found the others while you two were catching up on some beauty sleep. They’re grabbing food at the stalls right now."
 
     narrator "{i}I exchanged a glance with Isagani, both of us quickly looking down at the time. We had slept for way too long.{/i}"
@@ -6911,6 +7501,8 @@ label part7:
     isagani "Aw. I slept for that long? Some kind of tour guide I am."
 
     keef "Don’t be too down on yourself, kid. I’ve missed way too many gigs by oversleeping."
+
+    show keef S_normal
 
     chace "We gotta move!"
 
@@ -6991,7 +7583,11 @@ label part7:
 
     narrator "{i}I glanced at Mr. Keef, who was making his way over me and Isagani with a relaxed smile. He gave us a wink, whispering.{/i}"
 
+    show keef S_happy
+
     keef "Your secret’s safe with me, Chace and Isagani."
+
+    show keef S_normal
 
     narrator "{i}As the food was laid out, everyone started serving themselves, making playful comments about the rich flavors.{/i}"
 
@@ -7147,11 +7743,15 @@ label part7:
 
             joonho "He got distracted by a school of tiny fish and nearly drifted too far out."
 
+            show keef S_happy
+
             keef "Hahaha! Hey, those fish were cool! You don’t see stuff like that every day."
 
             noel "Aw man. I guess I missed all the fun!"
 
             keef "We can still swim after this, you know."
+
+            show keef S_normal
 
             joonho "Yeah. Me and Keef can join you. I need some additional exercise after this meal."
 
@@ -7159,9 +7759,13 @@ label part7:
 
             chace "Yeah. Guess I’ll join you guys too. I haven’t swum yet."
 
+            show keef S_happy
+
             narrator "{i}Mr. Keef chuckles. I was nervous that he might say anything. Good thing he didn’t.{/i}"
 
             keef "That’ll be a great idea. We can all swim together."
+
+            show keef S_normal
 
             narrator "{i}I took a bite of the kare-kare. The flavors burst in my mouth—nutty and savory, the vegetables cooked to perfection.{/i}"
 
@@ -7224,11 +7828,15 @@ label part7:
 
             noel "Honestly, I wasn’t even sure if I stood a chance with her, but here we are. Been married for seven years now, and we have two kids. What about you Keef?"
 
+            show keef S_sad
+
             keef "I’m actually a single father. I have three kids. I’m working to make ends meet."
 
             noel "Wow! I’m so proud of you, Keef.  Being a single parent must be rough."
 
             keef "It is. But we keep fighting, you know?"
+
+            show keef S_normal
 
             narrator "{i}Just as I was enjoying the food, my phone buzzed on the table. I saw the name Derek pop up on the screen. My boss.{/i}"
 
@@ -7272,9 +7880,13 @@ label part7:
 
             noel "Oh no. I’m so sorry, Chace."
 
+            show keef S_happy
+
             keef "Hahaha. That’s comedy gold."
 
             derek "H-Huh? Noel? Hi, I guess? Chace, who is this?"
+
+            show keef S_normal
 
             chace "Nothing. Just having some connection problems here."
 
@@ -7316,9 +7928,13 @@ label part7:
 
             maja "Nope. No meat. Just some veggies. Occasionally he would put some mushrooms. But no meat."
 
+            show perla S_sad
+
             perla "I can understand that. Before Joon-ho, me and Liang would just eat rice with some salt."
 
             maja "Really? OMG same!"
+
+            show perla S_normal
 
             perla "But it was delicious, still! I remember having Christmas dinner with Liang and we had to ask for pasta from a neighbor and spaghetti sauce from the other neighbor!"
 
@@ -7358,9 +7974,13 @@ label part7:
 
             maja "Yeah. Father Alon would always give me puto bumbong after I sing for the Christmas midnight mass at the church."
 
+            show perla S_sad
+
             perla "Too bad you quit singing for the midnight mass."
 
             maja "Yeah. It’s been a while. Me and Father Alon haven’t talked in a while ever since I, you know… transitioned."
+
+            show perla S_normal
 
             perla "I really hope you sing again, girl."
 
@@ -7640,7 +8260,11 @@ label part7:
 
     isagani "You’re the man, Father Alon!"
 
+    show perla S_wink
+
     perla "Amazing! Amazing! Bravo! Brava!"
+
+    show perla S_normal
 
     narrator "{i}I stood there, watching all of them with a mix of amusement and dread, realizing that I had to go after Father Alon. Great. How was I supposed to follow that up?{/i}"
 
@@ -7757,7 +8381,11 @@ label part7:
 
     narrator "{i}We walked along the curved shoreline, splashing our feet in the warm, shallow waters. Isagani would kick the water as he walked. Along with Noel. Maja wouldn’t stop taking pictures.{/i}"
 
+    show crystal_cove_montage swimming zorder 10 with dissolve
+
     narrator "{i}Soon we were splashing around in the water, competing over who could swim the fastest or dive the deepest.{/i}"
+
+    hide crystal_cove_montage with dissolve
 
     narrator "{i}Liang was doing underwater handstands, Joon-ho showed off by swimming way too far out before being called back by a concerned Perla, and Father Alon was engaging in playful wrestling with Noel in the shallows.{/i}"
 
@@ -7803,17 +8431,23 @@ label part7:
 
     isagani "Haha! Splash me with some water too, Chace!"
 
+    show crystal_cove_montage pageant zorder 10 with dissolve
+
     narrator "{i}Maja and Perla did a beauty peageant too… With all of us guys voting. Maja won by a landslide though.{/i}"
 
     chace "Contratulations, Maja!"
 
     maja "Kuya Chace, I won!! Thank you so much, Gani!! Thank you all!"
 
+    hide crystal_cove_montage with dissolve
+
     liang "Hahaha! Zero votes?! HAHAHAHA! I told you it would be no contest!"
 
     perla "Grrrr… You asked for it, Liang!"
 
     liang "Hey!! Ahh!! Stop squirting!"
+
+    call extra_crystal_cove_ride from return_extra_crystal_cove_ride
 
     stop music fadeout 1.0
 
@@ -7912,7 +8546,11 @@ label part7:
     show recep_juan normal
     with dissolve
 
+    show recep_juan laugh
+
     recep_juan "Fa la la la la, la la la la. Tis the- wait…"
+
+    show recep_juan normal
 
     recep_juan "Oh! Welcome back Mr. White Devil! I thought you were supposed to be island hopping. You weren’t supposed to be back until dinner time."
 
@@ -7940,7 +8578,11 @@ label part7:
     show recep_juan normal
     with dissolve
 
+    show recep_juan worried
+
     recep_juan "Oh no! Wait! I’ll grab some towels, sir. Please stay put."
+
+    show recep_juan normal
 
     hide recep_juan normal
     show chace SP1_normal at left_1
@@ -8160,11 +8802,15 @@ label part7:
 
     isagani "I’m really happy I’m with you, Chace… I… care about you."
 
+    show isagani C_sleeping
+
     narrator "{i}I turned around and looked at him. His eyes were closed. He’s probably mumbling in his sleep.{/i}"
 
     chace "Heh. Good night, Isagani."
 
     isagani "It’s going to be sad when… you leave… I’m scared."
+
+    show chace CP1_sad
 
     narrator "{i}My heart tightened at his words. I felt a wave of sadness wash over me.{/i}"
 
@@ -8178,7 +8824,11 @@ label part7:
 
     isagani "I… don’t want you to go. Please stay…"
 
+    show isagani C_normal
+
     chace "Isagani…"
+
+    show chace CP1_normal
 
     narrator "{i}The storm outside roared even louder, shaking the windows and rattling the walls. Lightning flashed briefly, illuminating Isagani’s face—so peaceful.{/i}"
 
@@ -8238,11 +8888,15 @@ label part8:
 
     play sound thunder
 
+    show chace CP2_normal
+
     narrator "{i}I raised an eyebrow at the blanket's bright red and green color scheme.{/i}"
 
     chace "You seriously brought that with you? You also bought that from your neighbor’s garage sale."
 
     maja "Not a garage sale. An ukay-ukay, kuya. Ten pesos."
+
+    show chace CP1_normal
 
     chace "TEN PESOS? Seriously? That cheap?"
 
@@ -8252,6 +8906,8 @@ label part8:
 
     maja "Nah. I don't want to ruin the... lovers’ bed, kuya."
 
+    show chace CP1_blush
+
     narrator "{i}I blinked, confused at first, then my face went hot as I realized what she was implying.{/i}"
 
     chace "W-What? Hey, come on, it’s not like that! We’re just sleeping!"
@@ -8260,9 +8916,15 @@ label part8:
 
     chace "We’re not doing that stuff, okay? We’re just... close."
 
+    show chace CP1_normal
+
+    show maja C_smile
+
     narrator "{i}Maja smiled and rolled her eyes. She yawned.{/i}"
 
     maja "Whatever you say. But seriously, you two are adorable. Goodnight, kuya."
+
+    show maja C_normal
 
     hide maja C_normal with dissolve
 
@@ -8396,9 +9058,13 @@ label part8:
 
     liang "We should all wear Christmas outfits. Like Joon-ho and me!"
 
+    show white C_angry
+
     narrator "{i}He waved his hand toward Joon-ho, who was still sporting his Christmas hat and scowling like the world’s grumpiest Santa’s helper.{/i}"
 
     joonho "Please don’t make me the example."
+
+    show white
 
     narrator "{i}But Liang was already pulling out a variety of festive hats, tops, and accessories from his seemingly endless supply of Christmas gear. He tossed a red Santa hat to me, a candy cane headband to Maja, and an elf hat to Isagani.{/i}"
 
@@ -8406,9 +9072,13 @@ label part8:
 
     maja "Omg! I wanna dress up in a Christmas dress!"
 
+    show isagani C_happy
+
     isagani "An elf? Really? A big guy like me as a Christmas elf? Hahaha! Sign me up!"
 
     chace "This early, Liang? Are you sure?"
+
+    show isagani C_normal
 
     maja "The spirit of the holidays depends on us, kuya."
 
@@ -8418,7 +9088,11 @@ label part8:
 
     chace "Eh… what are you guys talking about?"
 
+    show white C_angry
+
     joonho "I’m already regretting this."
+
+    show white
 
     narrator "{i}We all changed into the Christmas outfits. Even I had to admit, there was something endearing about it. The goofy hats, the bright red and green colors—it was hard not to smile.{/i}"
 
@@ -8426,9 +9100,13 @@ label part8:
 
     liang "Ho ho ho! Who’s been a good little boy or girl?"
 
+    show maja C_happy
+
     narrator "{i}Maja couldn’t stop laughing, clutching her sides as Liang exaggeratedly pretended to give each of us a wrapped gift.{/i}"
 
     liang "Now elves, let’s all work together! Santa’s Workshop is now in session!"
+
+    show maja C_normal
 
     narrator "{i}We all did our best to make sure we wrapped each gift. Every toy, every book, school supply was wrapped in a holiday Christmas wrapper and a sticker. Don’t forget a bow on top! {/i}"
 
@@ -8471,6 +9149,8 @@ label part8:
 
     liang "Oh no… you were the one who bought all of these toys, books and presents for the kids. You’re the reason we have so many!"
 
+    show white C_blush
+
     narrator "{i}There was a collective gasp as we all stared at Joon-ho in disbelief. Joon-ho turned even redder, looking away.{/i}"
 
     maja "Joon-ho? Really? I thought it was you, Liang."
@@ -8479,9 +9159,13 @@ label part8:
 
     liang "Looks like Santa Joon-ho has been extra generous this year! Ho, ho, ho!"
 
+    show white
+
     narrator "{i}Joon-ho scowled.{/i}"
 
     joonho "L-Let’s just do our best to wrap these presents, okay? For Christmas spirit…"
+
+    call extra_merry_go_round from return_extra_merry_go_round
 
     narrator "{i}As we finished wrapping a significant portion of the Christmas presents, I looked at the remaining gifts.{/i}"
 
@@ -8511,9 +9195,13 @@ label part8:
 
     isagani "I vote for Four Sisters and a Christmas Ham! It’s a classic! You can’t go wrong with family drama!"
 
+    show white C_blush
+
     narrator "{i}Joon-ho looked away, blushing.{/i}"
 
     joonho "There’s this movie. It’s called the Princess Switcheroo the Musical. I’m not really into that sort of thing anyway. Forget I said anything."
+
+    show white
 
     narrator "{i}Everyone turned to me for the final decision. Really? They’re leaving it up to me?{/i}"
 
@@ -8683,7 +9371,11 @@ label part8:
 
             liang "Oh come on, admit it, Joon-ho! You have a crush on her!"
 
+            show isagani C_smile
+
             isagani "Haha. You’re blushing, dude."
+
+            show isagani C_normal
 
             joonho "What? No! She’s just... talented. That’s all!"
 
@@ -8896,9 +9588,13 @@ label part8:
 
             narrator "{i}Isagani stares at the screen in disbelief.{/i}"
 
+            show isagani C_angry
+
             isagani "That… was ridiculous. Why was the ham even cursed in the first place?!"
 
             chace "Is… that really what happens during Noche Buena?"
+
+            show isagani C_normal
 
             maja "N-n-no…. T-That’s not really what happens in Noche Buena, kuya. The movie is just exaggerating…"
 
@@ -8915,11 +9611,15 @@ label part8:
 
     narrator "{i}We quickly gathered everything together, stuffing the last few toys into bags, with Liang still wearing his Santa hat and taking every opportunity to act like Santa.{/i}"
 
+    show chace CP2_scared
+
     narrator "{i}As we peered outside, the storm was still raging. The wind howled, rain came down in heavy sheets, and the sky was an ominous gray.{/i}"
 
     chace "We’re seriously heading out in this?"
 
     maja "Kuya is right. The storm is practically pouring."
+
+    show chace CP1_normal
 
     liang "You’re right. As much as I hate cancelling, the storm might make it hard for the kids to go."
 
@@ -8935,13 +9635,21 @@ label part8:
 
     noel "Th-There’s a problem. The church we were going to use is flooded. The kids have nowhere to go."
 
+    show chace CP2_sad
+
     narrator "{i}I felt my heart sink. The thought of those kids waiting for the outreach, excited for a day of fun and gifts, only to be stranded in the storm with no shelter was heartbreaking.{/i}"
 
     chace "Wh-What are we supposed to do?"
 
+    show chace CP1_normal
+
+    show maja C_sad
+
     maja "I hope the kids are alright… I’m a little worried."
 
     liang "Can the kids be escorted back to their homes? Maybe we-"
+
+    show maja C_normal
 
     narrator "{i}Joon-ho suddenly began speaking into his phone with an air of authority that caught me off guard.{/i}"
 
@@ -8957,11 +9665,15 @@ label part8:
 
     narrator "{i}I chuckled.{/i}"
 
+    show white C_angry
+
     narrator "{i}Joon-ho paused, listening to the person on the other end, then responded.{/i}"
 
     joonho "Yes, I know the weather’s bad, but this is for the children. I’m sure your hotel would love the publicity of helping orphans in need during a Christmas storm."
 
     narrator "{i}His pitch was solid, persuasive, and I could see the gears turning in his plan. Maybe this could work.{/i}"
+
+    show white
 
     narrator "{i}After what felt like an eternity, Joon-ho gave a small nod.{/i}"
 
@@ -9007,7 +9719,11 @@ label part8:
     show recep_juan normal
     with dissolve
 
+    show recep_juan smiling
+
     recep_juan "Hi there! Do you want to come inside? Come here! The party is this way!"
+
+    show recep_juan normal
 
     hide recep_juan normal
     show chace CP1_normal at left
@@ -9029,9 +9745,13 @@ label part8:
 
     isagani "Buddies, come on. Let’s go to the lounge. You’re too young to be bodybuilding."
 
+    show maja C_smile
+
     narrator "{i}Isagani winked at me as he led them to the lounge to meet with the other kids. Maja giggled.{/i}"
 
     maja "Bodybuilding? Oh god. They must have seen Father Alon bodybuilding."
+
+    show maja C_normal
 
     chace "Hahaha! Did Isagani pick it up from him?"
 
@@ -9077,11 +9797,15 @@ label part8:
 
     little_b2 "Thank you! I’ll go now. See you later!"
 
+    show isagani C_smile
+
     narrator "{i}Isagani finished talking to a kid. The kid smiles and gives Isagani a hug before going back. I nudged his arm lightly. He smiles at me.{/i}"
 
     chace "You’re good with kids."
 
     isagani "I think they’re rubbing off on me. I’m not as good as your sister though."
+
+    show isagani C_normal
 
     chace "I’d say you’re both pretty good. Me on the other hand, sheesh."
 
@@ -9177,9 +9901,13 @@ label part8:
 
     narrator "{i}Father Alon pointed at the girl with the diamond tiara and dressed in all pink.{/i}"
 
+    show alon C_smirk
+
     alon "That’s Princess Payapa Pamplona from the Pamplona family. She is a little bit of a diva. She often gives a side-eye to people she deems beneath her status."
 
     maja "Ugh. Really? I really hate girls like that."
+
+    show alon C_normal
 
     narrator "{i}Father Alon pointed at the boy wearing a well-tailored suit. He carried a leather-bound notebook in his hand.{/i}"
 
@@ -9214,9 +9942,13 @@ label part8:
 
     princess "Will the performers be arriving soon? My father told me this would be the highlight of the day"
 
+    show stanislaw bored
+
     narrator "{i}Stanislaw looked around, his eyes scanning the hotel lobby with mild disinterest.{/i}"
 
     stanislaw "I hope there are intellectually stimulating activities planned for today. I was not informed of any significant educational benefits from this outing."
+
+    show stanislaw normal
     
     hide princess normal
     hide stanislaw normal
@@ -9249,11 +9981,15 @@ label part8:
 
     narrator "{i}He pranced around with exaggerated steps, pretending to hand out invisible presents to the kids.{/i}"
 
+    show isagani C_smile
+
     narrator "{i}Isagani spun in a circle beside me, grinning widely as he danced as Santa’s helper, while Maja did lots of twirls.{/i}"
 
     maja "Join in, kuya!"
 
     narrator "{i}My feet tapped clumsily, and my arms waved in a clunky rhythm, but it was fun. Really fun.{/i}"
+
+    show isagani C_normal
 
     narrator "{i}I exchanged a glance with Isagani, who shrugged and followed along, moving in sync with Maja’s steps. I couldn’t help but laugh at how ridiculous we all looked.{/i}"
 
@@ -9286,7 +10022,11 @@ label part8:
     show stanislaw normal at right
     with dissolve
 
+    show stanislaw bored
+
     stanislaw "My parents said there would be professionals. This is not what I expected."
+
+    show stanislaw normal
 
     narrator "{i}Meanwhile, Princess Payapa Pamplona, who had sat down on a nearby cushioned chair, raised an eyebrow as if we were putting on the worst performance of the century.{/i}"
 
@@ -9415,9 +10155,13 @@ label part8:
     show white at right
     with dissolve
 
+    show chace CP2_smile
+
     chace "Hey, it’s the thought that counts, right? We’re just warming up!"
 
     maja "Besides, we’re just warming up!"
+
+    show chace CP1_normal
 
     hide chace CP1_normal 
     hide isagani C_normal
@@ -9450,9 +10194,16 @@ label part8:
     show stanislaw normal at right
     with dissolve
 
+    show stanislaw bored
+
     stanislaw "How disappointing. One would think that such performers could prepare for adverse weather conditions."
 
+    show princess mean
+
     princess "Don’t they have understudies or something? I can’t. I just can’t."
+
+    show stanislaw normal
+    show princess normal
 
     hide princess normal
     hide stanislaw normal
@@ -9558,11 +10309,15 @@ label part8:
 
     narrator "{i}Liang and the others made their way over to our room. I opened the door with our room key. Strips of holiday gift wrapper are still on the floor.{/i}"
 
+    show noel confused
+
     noel "Jesus. What happened here, guys?"
 
     joonho "A murder."
 
     noel "S-Seriously? For real?"
+
+    show noel
 
     joonho "Kidding. Honestly, Liang. I’m out. If you want me to dress up in some character, I’m out."
 
@@ -9604,9 +10359,13 @@ label part8:
 
     maja "Really? You’re in?"
 
+    show white C_blush
+
     narrator "{i}Joon-ho blushed and grumbled under his breath.{/i}"
 
     joonho "Don’t get any ideas. It’s just for the kids."
+
+    show white
 
     narrator "{i}Liang suddenly began handing out costumes. He quickly hands me an old wrapped-up costume and tells us to quickly change.{/i}"
 
@@ -10036,7 +10795,11 @@ label part8:
 
             little_b3 "Why are they holding hands? Aren’t they-"
 
+            show princess mean
+
             princess "Shhhh shut up… You’re ruining the good part!"
+
+            show princess normal
 
             hide princess normal
             hide stanislaw normal
@@ -10123,11 +10886,15 @@ label part8:
     show noel cosplay_normal at Position(xcenter=1.0, yalign=1.0)
     with dissolve
 
+    show chace cosplay_shocked
+
     narrator "{i}A thunder crash echoes ominously through the room, causing everyone to freeze. Perla gasps dramatically, her eyes wide.{/i}"
 
     narrator "{i}Isagani, Maja, Noel and Liang looked shocked and scared.{/i}"
 
     liang "Prosperity Dragon save me! What was that? Dorian, help me!"
+
+    show chace cosplay_normal
 
     menu:
         "Pretend you didn't hear the thunder.":
@@ -10538,9 +11305,13 @@ label part8:
             show stanislaw normal at right
             with dissolve
 
+            show princess mean
+
             princess "Umm… The narrator is so wrong. What the hell!"
 
             stanislaw "Nope, wrong. Cheng’s just rich! Narrator, pay attention!"
+
+            show princess normal
 
             hide princess normal
             hide stanislaw normal
@@ -10574,7 +11345,11 @@ label part8:
 
             stanislaw "No, no, no! Akira doesn’t have the right powers! Svante’s the one!"
 
+            show princess mean
+
             princess "I thought you guys were supposed to be professionals. You really need to read the character sheets better!"
+
+            show princess normal
 
             hide princess normal
             hide stanislaw normal
@@ -10628,9 +11403,13 @@ label part8:
         show stanislaw normal at right
         with dissolve
 
+        show stanislaw bored
+
         stanislaw "Christmas spirit? Friendship? Isn’t that a deus ex machina?"
 
         little_b3 "We don’t know that!"
+
+        show stanislaw normal
 
         stanislaw "Really? Hmm well… I can tell you later if you want."
 
@@ -10830,9 +11609,17 @@ label part8:
     show recep_juan normal at right
     with dissolve
 
+    show bebot talking
+
     bebot "Juice packets for everyone. Please remember to take one cold juice packet for your refreshment."
 
+    show bebot normal
+
+    show recep_juan nervous
+
     recep_juan "Get your food here, kids! Oh god, they’re so many."
+
+    show recep_juan normal
 
     hide bebot normal
     hide recep_juan normal
@@ -11111,9 +11898,13 @@ label part8:
 
     show bebot normal at midleft with dissolve
 
+    show bebot happy
+
     bebot "How about a nice cold juice packet for you sirs? What about you Sir Keef?"
 
     keef "I would love one. Thanks."
+
+    show bebot normal
 
     narrator "{i}Bebot turns to me.{/i}"
 
@@ -11176,6 +11967,8 @@ label part8:
 
             narrator "{i}I look at Keef, then at Noel. Nobody was laughing. Is that the truth?{/i}"
 
+            show chace cosplay_shy
+
             chace "Is that really the truth? Giving you the last piece of lechon proves that you love them? I’ve never been to the Philippines for such a long time so it must be the custom that-"
 
             keef "Chace, it’s a joke. An unfunny one at that. Don’t overthink it."
@@ -11184,13 +11977,23 @@ label part8:
 
             chace "Oh… R-Right. Sorry about that."
 
+            show chace cosplay_normal
+
             keef "Anyway, you can do better than that, Bebot. Give me another one."
+
+            show bebot talking
 
             bebot "Why did the balut cross the road?"
 
             keef "Why?"
 
+            show bebot normal
+
+            show bebot happy
+
             bebot "To prove it still had guts!"
+
+            show bebot normal
 
             narrator "{i}I look at Keef, then at Noel. Still, nobody was laughing. Who programmed the jokes on this robot?{/i}"
 
@@ -11200,7 +12003,11 @@ label part8:
 
             noel "Why?"
 
+            show bebot happy
+
             bebot "To prove it wasn’t a ‘turon’!"
+
+            show bebot normal
 
             narrator "{i}Noel furrows his eyebrows.{/i}"
 
@@ -11258,6 +12065,8 @@ label part8:
     play sound thunder
 
     bebot "I am programmed with 1,024 jokes. Would you like more?"
+
+    call extra_christmas_jokes from return_extra_christmas_jokes
 
     perla "No, please. Thank you."
 
@@ -11353,9 +12162,13 @@ label part8:
 
         narrator "{i}Stanislaw and Princess Payapa Pamplona approach us along with the orphans.{/i}"
 
+        show stanislaw bored
+
         stanislaw "It was… mediocre. I guess."
 
         little_b3 "Stanislaw, we talked about this. I thought you were gonna be nice!"
+
+        show stanislaw normal
 
         stanislaw "I-I am nice! I said it was mediocre, not horrible!"
 
@@ -11403,6 +12216,7 @@ label part8:
         $isagani_rel+=1
         $joonho_rel+=1
         $noel_rel+=1
+        $ liang_rel += 1
 
         alon "I just want to say congratulations to everyone for giving such A SMASHING performance!"
 
@@ -11502,7 +12316,11 @@ label part8:
 
     stanislaw "Oh… okay! Let’s line up together!"
 
+    show recep_juan smiling
+
     recep_juan "Fall into a single line, kids! Thank you so much!"
+
+    show recep_juan normal
 
     hide recep_juan normal 
     hide stanislaw normal 
@@ -11510,7 +12328,11 @@ label part8:
     show alon C_normal
     with dissolve
 
+    show alon C_happy
+
     alon "Alright, friends, it’s time to spread the joy of the season. We’ll be giving out presents next."
+
+    show alon C_normal
 
     hide alon C_normal
     show chace xmas_normal at left_1
@@ -11521,17 +12343,25 @@ label part8:
     show noel xmas at right_3
     with dissolve
 
+    show maja xmas_happy
+
     narrator "{i}I glance around at my group. Maja is already bouncing on her toes, excited to hand out the gifts. Isagani stands beside me, his hand brushing against mine.{/i}"
 
     isagani "Ready to do this, Chace?"
 
     chace "Yeah, Isagani."
 
+    show white xmas_smile
+
     narrator "{i}Joon-ho flashes me a quick grin.{/i}"
 
     joonho "This is the part I was looking forward to."
 
+    show white xmas_normal
+
     maja "Me too! I really can’t wait."
+
+    show maja xmas_normal
 
     liang "Let’s do this! Let’s get into position!"
 
@@ -11543,6 +12373,8 @@ label part8:
 
     chace "Come on, Noel! It’s Christmas!"
 
+    show noel xmas_confused
+
     narrator "{i}Noel hesitates, his brow furrowing slightly.{/i}"
 
     noel "I don’t know, Chace… What if I mess it up? I don’t want to disappoint them."
@@ -11550,6 +12382,8 @@ label part8:
     chace "I’m certain the kids would love it! It would make the gift-giving even more special."
 
     noel "Yeah, but what if I’m off-key? I just… I don’t want to ruin the moment."
+
+    show noel xmas
 
     stop music fadeout 1.0
 
@@ -11596,11 +12430,15 @@ label part8:
 
         narrator "{i}The kids light up instantly, their eyes wide with excitement. They clap.{/i}"
 
+        show isagani xmas_happy
+
         chace "Wow. I didn’t think he can sing."
 
         isagani "He can! You should see him do karaoke. Hahaha!"
 
         noel "Juan, can we do one more?"
+
+        show isagani xmas_normal
 
         hide chace xmas_normal 
         hide isagani xmas_normal
@@ -11624,15 +12462,25 @@ label part8:
 
         narrator "{i}Noel transitions to another upbeat Christmas song, keeping the energy alive. The kids are now dancing in little groups. Others just jumping around with glee.{/i}"
 
+        show maja xmas_happy
+
         narrator "{i}Maja grabs my hand with a laugh.{/i}"
 
         maja "Come on, kuya! Let’s join in!"
 
+        show chace xmas_happy
+
         narrator "{i}I laugh and let her lead, swaying and spinning alongside her as we dance with the kids.{/i}"
+
+        show maja xmas_normal
 
         chace "Hey! Watch out! We might hit a kid, Maja!"
 
         maja "No, we won’t! Gani, come join us!"
+
+        show chace xmas_normal
+
+        show isagani xmas_happy
 
         isagani "Sure, girl! Wait!"
 
@@ -11642,15 +12490,26 @@ label part8:
 
         perla "It runs in the family, of course!"
 
+        show isagani xmas_normal
+
+        show white xmas_smile
+
         narrator "{i}I notice Liang is dancing with Perla, along with some of the kids. I also notice Joon-ho standing by himself, smiling as he looks at us dancing.{/i}"
 
         chace "Wait… Joon-ho is by himself."
 
         maja "Hmm… Let’s fix that."
 
+        show maja xmas_smile
+
         narrator "{i}She turns toward Joon-ho with a grin. She steps closer to him, lightly tapping his shoulder.{/i}"
 
         maja "Dance with me?"
+
+        show white xmas_normal
+        show maja xmas_normal
+
+        show white xmas_shy
 
         narrator "{i}Joon-ho looks a bit flustered at first, glancing between me and Isagani.{/i}"
 
@@ -11664,15 +12523,25 @@ label part8:
 
         isagani "Don’t worry, man. We’re all just messing around. No one’s judging you."
 
+        show white xmas_normal
+
+        show white xmas_blush
+
         chace "Besides, it’s Christmas! Time to let loose."
 
         joonho "*groans* Alright, fine."
 
         narrator "{i}I extend a hand toward Joon-ho, offering him a spot in our little circle.{/i}"
 
+        show white xmas_normal
+
         joonho "H-Hey. Not so rough, Chace. Geez."
 
+        show white xmas_happy
+
         narrator "{i}We all move together in sync, dancing without a care in the world.{/i}"
+
+        show white xmas_normal
 
         narrator "{i}Across the room, Noel is watching it all unfold from the stage, microphone still in hand. Our eyes meet and he flashes me a smile.{/i}"
 
@@ -11694,7 +12563,11 @@ label part8:
 
     show alon C_normal with dissolve
 
+    show alon C_happy
+
     alon "You all did an amazing job today. The children will remember this for a long time. Thank you so much."
+
+    show alon C_normal
 
     hide alon C_normal with dissolve
 
@@ -11706,11 +12579,15 @@ label part8:
     show isagani xmas_normal at right
     with dissolve
 
+    show isagani xmas_smile
+
     narrator "{i}By the time we reached our room, Isagani and I collapsed on our beds, occasionally chuckling as we talked about the event and the kids.{/i}"
 
     narrator "{i}He held my hand until I went to sleep.{/i}"
 
     isagani "Sleep tight, Chace."
+
+    show isagani xmas_normal
 
     stop music fadeout 1.0
 
@@ -11766,7 +12643,11 @@ label part8:
 
     narrator "{i}I was only a kid, but I remember the confusion I had, the hurried whispers, and the way my parents screamed at each other in the car. And I remember leaving. My eyes were wet with tears as we drove away from Mateo.{/i}"
 
+    show maja C_smile
+
     narrator "{i}I don’t want that to happen ever again. I look at my side – to Maja. She smiles faintly.{/i}"
+
+    show maja C_normal
 
     narrator "{i}When we reach Father Alon, he’s seated calmly. He’s wearing his robe. The robe's wide sleeves drape over his arms as he sits, his hands resting gently on his lap.{/i}"
 
@@ -11794,11 +12675,17 @@ label part8:
 
     narrator "{i}Father Alon clears his throat. His hands move slowly, and from inside his robe, he pulls out a slip of paper, the edges worn and frayed from age.{/i}"
 
+    show alon C_neutral
+
     alon "I’ve been holding onto this for a long time."
 
     narrator "{i}With trembling fingers, I reach for it, but I can barely bring myself to look. Maja held my hand.{/i}"
 
     alon "This is a DNA test. It’s what I showed your mother all those years ago."
+
+    show alon C_normal
+
+    show chace CP1_shocked
 
     narrator "{i}The words are like a knife to the chest. I feel Maja’s hand tighten around mine, and I force myself to glance at her.{/i}"
 
@@ -11806,13 +12693,23 @@ label part8:
 
     narrator "{i}Maja doesn’t say a word. She’s staring at the paper in my hand, her face pale but composed. I wonder if she’s known all along, or if this is as much of a shock to her as it is to me.{/i}"
 
+    show chace CP1_normal
+
+    show alon C_sad
+
     alon "I’m very sorry I kept this from you all this time, Maja. You were 8 when you were asking me this. But now you’re 24. You’re a grown woman now. You deserve to know the truth. You and your brother."
 
     alon "I’m sorry you had to find out this way. On the day that you were left. But you deserved to know the truth."
 
+    show alon C_normal
+
+    show maja C_sad
+
     narrator "{i}I glance at Maja again, my throat tight. She looks at me, her expression unreadable.{/i}"
 
     maja "So that’s why they left me. I wasn’t his child."
+
+    show maja C_normal
 
     narrator "{i}I open my mouth to say something—anything—but no words come out.{/i}"
 
@@ -11832,17 +12729,25 @@ label part8:
 
     chace "But why was Maja left in the orphanage for four years? If you knew that Iñigo was her father, why didn’t he take her in sooner?"
 
+    show alon C_sad
+
     alon "I wish it could have been different. But there were complications—both personal and legal."
 
     alon "At the time, he was already battling the illness that eventually took his life. His health was deteriorating fast, and he wasn’t in any position to care for a child."
 
     alon "The doctors told him he had only a few years left. He didn’t want to burden Maja with his sickness or leave her without a stable home."
 
+    show alon C_normal
+
+    show maja C_sad
+
     narrator "{i}Maja stiffens beside me, her hand still gripping mine. I don’t know how much this is affecting her.{/i}"
 
     maja "So… he left me in the orphanage because he thought he couldn’t take care of me?"
 
     alon "He left you there because he didn’t want to burden you with losing another father. The doctors told him he only has a few years to live."
+
+    show maja C_normal
 
     alon "Four years later, he made a miracle recovery. Once he got his affairs in order, he decided to waste no time and adopt you as his official child."
 
@@ -11854,11 +12759,15 @@ label part8:
 
     maja "He did. Doctors said he’ll only last for four years."
 
+    show maja C_smile
+
     narrator "{i}Maja smiles and wipes a tear from her eyes.{/i}"
 
     maja "He lasted for twelve years."
 
     maja "He… He was amazing. He would always… he would always make Maja Blanca after we went to the doctor. He said it gave him strength, made him want to see the next day."
+
+    show maja C_normal
 
     chace "Thank you for telling us this, Father."
 
@@ -12031,6 +12940,8 @@ label part8:
     show alon C_normal
     with dissolve
 
+    show alon C_sad
+
     narrator "{i}Father Alon bows his head, his robe rustling as he shifts uncomfortably.{/i}"
 
     alon "I’m sorry for bringing up past trauma. I never wanted to hurt either of you."
@@ -12038,6 +12949,8 @@ label part8:
     narrator "{i}I can’t even bring myself to respond at first, my mind spinning with the memories rushing back. I glance at Maja. She’s standing beside me, yet I can only imagine what she’s feeling right now.{/i}"
 
     alon "I know this is hard on you Maja. And also to you as well, Chace."
+
+    show alon C_normal
 
     narrator "{i}After a few minutes, Maja stands up, steps forward and hugs Father Alon tightly.{/i}"
 
@@ -12063,11 +12976,15 @@ label part8:
 
     narrator "{i}Father Alon’s eyes finally meet mine. He smiles softly.{/i}"
 
+    show alon C_smirk
+
     alon "Only you know what your sister needs right now, Chace. But give her a moment, let her breathe. She’s strong, but this is a lot."
 
     chace "But… what do you think I should do, Father? I don’t know what to do…"
 
     alon "I think she just needs some time. Give her a moment to take it all in. But don’t leave her too long, Chace. She needs to know you’re still there for her."
+
+    show alon C_normal
 
     narrator "{i}He gives a gentle nod.{/i}"
 
@@ -12083,6 +13000,8 @@ label part8:
 
     hide alon C_normal with dissolve
 
+    show chace CP2_sad
+
     narrator "{i}I close my eyes and sigh. The tension in my chest didn’t ease. I had left her once. And now? I didn’t want to fail her again.{/i}"
 
     narrator "{i}So I decided to wait. I took a deep breath and sat down on one of the pool chairs, the cool air of the evening wrapping around me. Could I give her the space she asked for without abandoning her, even emotionally?{/i}"
@@ -12090,6 +13009,8 @@ label part8:
     narrator "{i}Minutes passed. Each one felt like an hour. The sound of the ocean was steady, but my thoughts were anything but. What if this had all been too much for her?{/i}"
 
     narrator "{i}With a sigh, I decide it’s time to go after her. I make my way toward the beach, the sand cool beneath my feet.{/i}"
+
+    show chace CP1_normal
 
     narrator "{i}This is Boracay at night—alive with energy, yet you could tell that people are already preparing for Christmas Eve tomorrow.{/i}"
 
@@ -12137,6 +13058,8 @@ label part8:
 
     maja "I… I’m just so happy that you’re here, kuya Chace. I missed you so much."
 
+    show maja C_sad
+
     narrator "{i}As she stands there, I could see her trying to hold back, trying not to let the emotions overwhelm her.{/i}"
 
     narrator "{i}A small sob escapes her, and she brings her hand to her face again, this time to cover the tears that were falling freely now.{/i}"
@@ -12145,8 +13068,12 @@ label part8:
 
     narrator "{i}Her shoulders shakes lightly, and her breaths came in shallow gasps as she struggles to keep herself together.{/i}"
 
+    show maja C_normal
+
     menu:
         "Patiently wait for her to finish.":
+
+            show maja C_sad
 
             narrator "{i}I could tell that this moment wasn’t about me swooping in to comfort her, but about giving her the room to feel what she needed to feel.{/i}"
 
@@ -12162,6 +13089,8 @@ label part8:
 
             chace "You don’t have to apologize, Maja. You’ve been through a lot."
 
+            show maja C_normal
+
             narrator "{i}She manages a weak smile.{/i}"
 
             maja "I missed you, kuya. So much."
@@ -12170,12 +13099,15 @@ label part8:
         "Hug her.":
             $maja_rel+=2
 
+            show maja C_sad
+
             narrator "{i}I could feel a pull inside me, a natural instinct to comfort her, to let her know that everything was okay now.{/i}"
 
             narrator "{i}She was my sister, after all. All those years apart hadn’t changed that.{/i}"
 
             narrator "{i}I move closer to her, my movements slow, careful. When I reach out, I gently place a hand on her shoulder.{/i}"
 
+            show 46 at truecenter zorder 10 with dissolve
             narrator "{i}I slide my arm around her and pull her into a hug, her head resting against my shoulder.{/i}"
 
             chace "I’m here, Maja. And I’m not going anywhere."
@@ -12184,9 +13116,13 @@ label part8:
 
             narrator "{i}Eventually, her tears slow down, and she pull back slightly, her eyes red but her expression more at peace.{/i}"
 
+            show maja C_normal
+
             narrator "{i}After a long moment, Maja pulls back slightly, giving me a small, tearful smile.{/i}"
 
             maja "Thank you, kuya. I just... I didn’t realize how much I missed you until now."
+
+            hide 46 with dissolve
 
             jump common18
 
@@ -12219,17 +13155,25 @@ label part8:
 
     narrator "{i}A familiar Christmas tune—O Come All Ye Faithful—but sung off-key, broke the tension.{/i}"
 
+    show maja C_happy
+
     narrator "{i}We both paused, our heads turning toward the source of the sound. Maja let out a small, unexpected laugh{/i}"
 
     maja "Hahahahaha! Oh my god. Really?"
+
+    show chace CP2_smile
 
     chace "Who gave that guy a mic? Seriously. It’s bad enough to make me feel better about my singing skills."
 
     recep_juan "Oh come ye!! Oh come ye to Bethlehem! Come and behold him! Born the king of angels!"
 
+    show chace CP1_normal
+
     narrator "{i}Maja grins, chuckling.{/i}"
 
     maja "Maybe it’s a sign to go back inside before we hear more."
+
+    show maja C_normal
 
     show bg hotelRoom_lightsOff with dissolve
 
@@ -12259,9 +13203,13 @@ label part8:
 
     isagani "You’re… still leaving on the 26th, right?"
 
+    show chace CP1_sad
+
     narrator "{i}I lower my gaze, taking a slow bite of my burger before looking back at him. The thought of leaving him feels like a weight on my chest.{/i}"
 
     chace "Yeah... December 26th, 1:12 AM. I’m sorry, Isagani. If I could, I’d stay here with you and Maja. But because of work and-"
+
+    show isagani C_sad
 
     narrator "{i}Isagani looks down and shrugs. He holds my hand.{/i}"
 
@@ -12270,6 +13218,9 @@ label part8:
     narrator "{i}He trails off, shaking his head and waving it away.{/i}"
 
     isagani "Anyway, let’s just eat, Chace."
+
+    show chace CP1_normal
+    show isagani C_normal
 
     narrator "{i}We continue to eat in silence. After eating though, Isagani pointed to my laptop.{/i}"
 
@@ -12314,7 +13265,11 @@ label part9:
 
     joonho "I’ve been craving something hearty for a while."
 
+    show isagani C_happy
+
     isagani "Tired of hotel food, Joon? Hahaha."
+
+    show isagani C_normal
 
     joonho "I won’t say tired. More of like, I want something new for a change. And also, I heard Noel works here. I’ll order something for him too so he can join us. What do you guys want?"
 
@@ -12326,9 +13281,13 @@ label part9:
 
     maja "Gani, we already told you that a couple of days ago. Remember?"
 
+    show isagani C_smile
+
     isagani "Nah. I’m only kidding. I might go for the Kitayama Beef Tapsilog. Something savory and filling. What about you, Joon?"
 
     joonho "I’ll go for the Big Breakfast Plate—eggs, bacon, sausage, sourdough toast. You know, the works. And for Noel, I’ll order the Chorizo Hash with a poached egg on top. He’ll love that."
+
+    show isagani C_normal
 
     joonho "What about you, Chace? Anything that catches your attention?"
 
@@ -12380,11 +13339,15 @@ label part9:
 
     maja "Can you do at least until New Years, kuya?"
 
+    show maja C_sad
+
     narrator "{i}Maja's grip tightened on my hand. She didn’t say anything at first, but I could feel her sadness. We had only just rebuilt our relationship, and the thought of leaving so soon after everything made me feel guilty.{/i}"
 
     maja "But I understand. You’ve got your own life back home. It's just… I missed you so much, and now…"
 
     isagani "I really wish you could stay longer, Chace."
+
+    show maja C_normal
 
     joonho "Too bad Liang isn’t here. He’d probably scold me for bringing this up at breakfast."
 
@@ -12469,9 +13432,13 @@ label part9:
 
     maja "Just one more picture, Gani. You know the drill."
 
+    show alon C_smirk
+
     alon "Shouldn’t you young ones pray before eating?"
 
     narrator "{i}Joon-ho and I exchanged amused glances while Noel smiled quietly.{/i}"
+
+    show alon C_normal
 
     narrator "{i}We started eating, and as expected, the food was just as delicious as it looked—beautiful and full of flavor.{/i}"
 
@@ -12521,23 +13488,39 @@ label part9:
 
     maja "Hmm… Well, I would love to try. If that’s okay."
 
+    show alon C_happy
+
     narrator "{i}Everyone broke into smiles and nods of approval. Joon-ho straightened up in his chair.{/i}"
 
     alon "Really? Praise the Lord!"
 
     isagani "That’s amazing, Maja! It’s been a while since you sang."
 
+    show alon C_normal
+
+    show maja C_blush
+
     narrator "{i}Maja blushed a little but nodded confidently.{/i}"
 
     maja "Well, I’ll need a bit of practice, but I’m happy to help."
 
+    show white C_shy
+
     joonho "Y-You’d sound great, Maja. You should do it."
 
+    show white
+
     maja "You think so, Joon-ho?"
+
+    show maja C_normal
+
+    show white C_smile
 
     narrator "{i}Joon-ho gave a small smile.{/i}"
 
     joonho "Yeah… I think so."
+
+    show white
 
     noel "I’ll be there to help with whatever you need, Maja."
 
@@ -12643,9 +13626,17 @@ label part9:
 
     chace "It’s the magic of gnome cinema, babe."
 
+    show chace CP1_blush
+
+    show isagani C_smile
+
     isagani "Hahaha. Babe?"
 
+    show isagani C_normal
+
     chace "I-I meant Isagani!"
+
+    show chace CP1_normal
 
     narrator "{i}The hours flew by as we lounged in bed, talking, laughing, and cuddling. Every touch, every glance, felt like a promise to hold onto these memories.{/i}"
 
@@ -12879,7 +13870,11 @@ label part9:
 
     chace "Just a song Maja and I used to sing when we were kids."
 
+    show isagani C_smile
+
     narrator "{i}Isagani gives me a knowing smile, and we continue to watch as more requests are handed in from around the room.{/i}"
+
+    show isagani C_normal
 
     narrator "{i}Keef finishes playing his original song, and casually glances through the stack of song requests handed to him. He sifts through the papers, a smile curling at the corner of his lips.{/i}"
 
@@ -12916,9 +13911,13 @@ label part9:
 
         maja "I… don’t think we sang that, kuya. At all."
 
+        show chace CP2_shy
+
         chace "*chuckles nervously* Yeah… Sorry. I guess I forgot the song name. My bad."
 
         narrator "{i}I lean back in my chair, smiling as I sip my drink. It’s not Silent Night, but I didn’t expect him to pick mine anyway. It’s a big crowd, and Keef’s bound to have his favorites.{/i}"
+
+        show chace CP1_normal
 
         narrator "{i}Still, the night rolls on with Keef playing hit after hit. He gets everyone singing along to Feliz Navidad and a lively rendition of All I Want For Christmas Is You.{/i}"
 
@@ -13093,7 +14092,11 @@ label part9:
     show bebot normal at right
     with dissolve
 
+    show recep_juan smiling
+
     recep_juan "Merry Christmas, everyone! Take care on your way to the church!"
+
+    show recep_juan normal
 
     bebot "Remember, the path to church might be chilly this morning, but nothing warms the heart quite like the season’s spirit! Ho ho ho."
 
@@ -13170,9 +14173,13 @@ label part9:
 
     perla "Hey! Why can’t I just join your group? Why does it have to be all men? I don’t see why we need separate groups."
 
+    show white C_shy
+
     joonho "Well, um… there are certain things that we, as men, might feel more comfortable sharing with each other. Personal prayer requests, struggles, that sort of thing."
 
     liang "Come on, boss. What’s the harm in letting Perla join just once? She won’t bite."
+
+    show white
 
     joonho "Well, fine. I don’t think Perla will cause any issue with us as well."
 
@@ -13465,6 +14472,8 @@ label part9:
         show isagani C_normal at right
         with dissolve
 
+        show maja C_happy
+
         chace "That was amazing, Maja! Oh my God, I had no idea you could sing like that!"
 
         maja "Really? You think so, kuya?"
@@ -13474,6 +14483,8 @@ label part9:
         maja "I… I was so nervous. But having you here... it made all the difference. Thank you, kuya. You’re the best."
 
         chace "You should probably join the choir after this!"
+
+        show maja C_normal
 
         isagani "Maja! That was insane! You were so good!"
 
@@ -13501,7 +14512,11 @@ label part9:
         show isagani C_normal at right
         with dissolve
 
+        show maja C_smile
+
         maja "Haha. I can never compare to you, kuya Keef. You’re amazing. You too, Perla."
+
+        show maja C_normal
 
         hide chace CP1_normal
         hide maja C_normal
@@ -13529,11 +14544,15 @@ label part9:
 
     play music xmas_bells
 
+    show chace CP2_smile
+
     chace "Seriously, sis. I’m proud of you."
 
     maja "You know, I never thought I’d have the courage to sing in front of so many people. But today... it felt different."
 
     isagani "Next time, we’ll all be there again, cheering you on. Maybe we can, you know, make it a tradition or something."
+
+    show chace CP1_normal
 
     narrator "{i}As Father Alon finishes his sermon, the congregation starts to disperse slowly.{/i}"
 
@@ -13557,7 +14576,11 @@ label part9:
     show keef at right
     with dissolve
 
+    show white C_smile
+
     joonho "Merry Christmas, man. Nice get up."
+
+    show white
 
     hide white
     hide liang
@@ -13569,7 +14592,11 @@ label part9:
     show noel at right
     with dissolve
 
+    show noel smug
+
     noel "Stop playing with me, man. Haha. You know you look better than me."
+
+    show noel
 
     hide chace CP1_normal
     hide maja C_normal
@@ -13592,7 +14619,11 @@ label part9:
     show alon C_normal 
     with dissolve
 
+    show alon C_happy
+
     alon "Merry Christmas everyone!"
+
+    show alon C_normal
 
     hide alon C_normal
     show chace CP1_normal at left
@@ -13612,7 +14643,11 @@ label part9:
     show alon C_normal 
     with dissolve
 
+    show alon C_happy
+
     alon "Maja, great job!"
+
+    show alon C_normal
 
     hide alon C_normal
     show chace CP1_normal at left
@@ -13723,9 +14758,13 @@ label part9:
     show noel at right
     with dissolve
 
+    show isagani C_shy
+
     isagani "F-Father, that’s not what I—"
 
     chace "Wait, what prayer? What’s going on, Isagani?"
+
+    show isagani C_normal
 
     noel "Don’t worry about it, Chace. It’s nothing. See you later, Father!"
 
@@ -13827,6 +14866,8 @@ label part9:
 
     vendor "Here you are! Enjoy the puto bumbong. Merry Christmas!"
 
+    call extra_puto_bumbong from return_extra_puto_bumbong
+
     hide white
     hide liang
     hide perla
@@ -13839,9 +14880,13 @@ label part9:
 
     maja "Umm… Noel, I’ve been thinking… I want to join the choir again."
 
+    show noel confused
+
     narrator "{i}Noel, mid-bite, raises an eyebrow.{/i}"
 
     noel "Really? There’s always a place for you in the choir. Father Alon was always open about you joining."
+
+    show noel
 
     isagani "What changed, Maja?"
 
@@ -13955,11 +15000,15 @@ label part9:
 
     keef "You’ve got something special going there. Don’t let it slip away."
 
+    show chace CP1_blush
+
     narrator "{i}I feel my cheeks heat up instantly.{/i}"
 
     chace "What? Keef..."
 
     keef "Just saying. You two... you’re good together."
+
+    show chace CP1_normal
 
     keef "See you when I see you. Take care. Merry Christmas."
 
@@ -13969,7 +15018,11 @@ label part9:
     show chace CP1_normal at center
     with dissolve
 
+    show chace CP1_smile
+
     narrator "{i}As I grip the keychain a little tighter, I can’t help but smile.{/i}"
+
+    show chace CP1_normal
 
     narrator "{i}Take care, Mr. Keef.{/i}"
 
@@ -14024,11 +15077,15 @@ label part10:
 
     narrator "{i}Her gaze flickers down to my clothes, then back up to my face, and I can see the struggle she’s having.{/i}"
 
+    show maja C_sad
+
     narrator "{i}I pause in my packing and sit down on the edge of the bed, patting the spot next to me.{/i}"
 
     chace "I’m sorry. I didn’t want to just spring it on you like this."
 
     maja "It’s okay. I just… I got used to you being around again. It’s been nice. I didn’t realize how much I missed having you here."
+
+    show maja C_normal
 
     narrator "{i}I walk over to her, kneeling beside the couch, and give her a small smile.{/i}"
 
@@ -14092,13 +15149,21 @@ label part10:
 
     narrator "{i}No... not now. Please don’t cry, Maja. If you cry, I’ll cry too.{/i}"
 
+    show maja C_smile
+
     maja "I love you, kuya."
 
+    show maja C_normal
+
     chace "W-What?"
+
+    show maja C_sad
 
     narrator "{i}Suddenly, she broke down, tears rolling down her cheeks as she tried to get the words out.{/i}"
 
     maja "*cries* I-I’ll miss you when you go back to the States. So much."
+
+    show chace CP1_sad
 
     narrator "{i}I felt my throat tighten, and before I knew it, my own tears were spilling over. I pulled her into a tight hug, her sobs muffled against my chest.{/i}"
 
@@ -14107,6 +15172,9 @@ label part10:
     narrator "{i}We sat there for a moment, just holding each other, sobbing.{/i}"
 
     chace "*sniffing* But-But this isn’t goodbye, okay? I’ll be back. We’ll see each other again. You’ll visit me, I’ll visit you… We’ll find a way."
+
+    show maja C_normal
+    show chace CP1_normal
 
     narrator "{i}She nodded, sniffling as she wiped her eyes, and I did the same.{/i}"
 
@@ -14138,6 +15206,8 @@ label part10:
 
     maja "Kuya, close your eyes."
 
+    show chace CP2_shocked
+
     chace "Huh? Why? Is something wrong, Maja?"
 
     maja "Just trust me. Close your eyes and count to ten? Fifteen? Twenty? No, thirty."
@@ -14145,6 +15215,8 @@ label part10:
     chace "You’re confusing me. Which really is it, Maja?"
 
     maja "Thirty, kuya. Um… It’ll be worth it."
+
+    show chace CP1_normal
 
     hide maja C_normal
     hide chace CP1_normal
@@ -14269,6 +15341,8 @@ label part10:
 
     hide keef with dissolve
 
+    show isagani C_shy
+
     narrator "{i}Isagani takes a deep breath. He looks me in the eyes.{/i}"
 
     isagani "I wanna be more than just a holiday memory, Chace."
@@ -14287,9 +15361,18 @@ label part10:
 
     narrator "{i}All at once, the answer bursts out of me.{/i}"
 
+    show isagani C_normal
+
+    show chace CP1_happy
+
+    show isagani C_happy
+
     chace "Yes! Yes! Yes, of course, I will!"
 
     narrator "{i}His face breaks into a grin, and in that instant, everything feels right.{/i}"
+
+    show chace CP1_normal
+    show isagani C_normal
 
     hide chace CP1_normal
     hide isagani C_normal 
@@ -14312,15 +15395,23 @@ label part10:
     with dissolve
 
     if isagani_rel < 3:
+        show isagani C_blush
+
         narrator "{i}His face lights up as he pulls me into a tight embrace. I can feel the warmth of his body against mine.{/i}"
 
         isagani "I thought you’d say no."
 
         chace "Why would I say no? Only someone stupid would say no to you, Isagani."
 
+        show isagani C_normal
+
+        show isagani C_smile
+
         narrator "{i}He chuckles, leaning in to press his forehead against mine.{/i}"
 
         isagani "I’m far from perfect, but I’m glad you think so."
+
+        show isagani C_normal
 
         narrator "{i}For a while, we just stand there, wrapped up in each other.{/i}"
     else:
@@ -14368,9 +15459,13 @@ label part10:
         show isagani C_normal at right
         with dissolve
 
+        show chace CP1_shocked
+
         narrator "{i}I pull back, blinking in surprise as I notice flashes of light filling the sky.{/i}"
 
         chace "Wait… did… did you get this?"
+
+        show chace CP1_normal
 
         hide chace CP1_normal
         hide isagani C_normal 
@@ -14432,9 +15527,13 @@ label part10:
 
         narrator "{i}I can’t help but laugh as I throw my arms around him, pulling him into a wet, sandy hug.{/i}"
 
+    show chace CP1_happy
+
     narrator "{i}We stay there for a moment, holding each other as the waves lap around us, the fireworks crackling in the sunset sky above.{/i}"
 
     narrator "{i}Eventually, we make our way back up the beach, dripping wet but grinning like kids. We’re met with teasing smiles from everyone.{/i}"
+
+    show chace CP1_normal
 
     hide chace CP1_normal
     hide isagani C_normal 
@@ -14474,7 +15573,11 @@ label part10:
 
     recep_juan "Merry Christmas!"
 
+    show bebot happy
+
     bebot "Merry Christmas! We are having a special Christmas buffet if you are interested."
+
+    show bebot normal
 
     hide recep_juan normal
     hide bebot normal
@@ -14520,6 +15623,9 @@ label part10:
     narrator "{i}We hug each other.{/i}"
 
     liang "Look, if you tell anyone this I’ll deny it, but Me, Joon-ho, Perla, and even Noel… we’re all gonna miss you. It won’t be the same without you here."
+
+    if liang_rel >= 1:
+        call extra_liang_troupe_photo from return_extra_liang_troupe_photo
 
     chace "I’m gonna miss you guys a lot. By the way, when are you and Joon-ho leaving Boracay?"
 
@@ -14599,6 +15705,8 @@ label part10:
 
     narrator "{i}As we step away from the lively dinner, I can see the soft glow of the hotel pool’s lights. Some guests are swimming at the pool and engaging in chatter.{/i}"
 
+    show white C_smile
+
     narrator "{i}Once we reach the pool area, he stops and turns to face me, a small, thoughtful smile on his face.{/i}"
 
     joonho "You know. I’ve had a lot of fun here. And... a big part of that is because of you, Isagani, and Maja."
@@ -14608,6 +15716,8 @@ label part10:
     joonho "This whole experience—everything—it’s been incredible. I’ve really come to love the culture here, but honestly, it wouldn’t have been the same without you."
 
     chace "Really? Thank you, Joon-ho. God, you’re all making me so emotional right now."
+
+    show white
 
     joonho "Please go to Liang if you’re getting emotional. Anyway, I would like to give you something to remember me and Liang by."
 
@@ -14631,22 +15741,34 @@ label part10:
 
     chace "I’ll definitely remember this. Joon-ho. I don’t think I would have gotten close to my sister again if it wasn’t for you. Thank you from the bottom of my heart."
 
+    show white C_smile
+
     narrator "{i}Joon-ho steps back slightly, his hands slipping into his pockets. He gives me a small but sincere smile before extending his fist.{/i}"
 
     narrator "{i}I return the fist bump, smiling.{/i}"
 
     joonho "Well, Chace, before I let you go, you're still invited to that all-men's Bible study. Isagani's already part of it, so you can join us whenever you want. We can do it through Skype."
 
+    show white
+
+    show chace CP2_shy
+
     chace "*nervous chuckle* I'll keep that in mind, bro. Thanks for the offer though."
+
+    show chace CP1_normal
 
     stop music fadeout 1.0
 
     if joonho_rel > 2:
         play music stanislaw_manansala
 
+        show white C_shy
+
         joonho "Oh I almost forgot. I, um… Can we have a man-to-man talk for a sec?"
 
         chace "Sure, bro. What’s on your mind?"
+
+        show white
 
         narrator "{i}He fumbles with his words for a moment, glancing around to make sure no one else is within earshot.{/i}"
 
@@ -14662,9 +15784,13 @@ label part10:
 
         joonho "W-Why are you smiling, Chace?  This is not what you think."
 
+        show chace CP2_smile
+
         narrator "{i}I smirk, crossing my arms.{/i}"
 
         chace "You like Maja don’t you, Joon-ho?"
+
+        show white C_blush
 
         narrator "{i}His eyes widen, and his face flushes even more. He rubs the back of his neck again, embarrassed. He looks around again, glancing around to make sure no one else is within earshot.{/i}"
 
@@ -14676,17 +15802,25 @@ label part10:
 
         chace "I never thought I’d see the day that the White Devil himself would be gushing over my sister."
 
+        show chace CP1_normal
+
         narrator "{i}He groans, looking away as if trying to hide the embarrassment. [ 57.7 ]{/i}"
+
+        show white
 
         joonho "Come on, Chace. It’s not like I planned this. Maja’s just… different, you know? She’s beautiful, funny, smart—"
 
         chace "Smart? Maja’s smart? *chuckes* And? You’re thinking of asking her out?"
+
+        show white C_sad
 
         joonho "Yeah, maybe I am. But I don’t know if I stand a chance. I mean, I don’t even know if she’s into guys like me. She’s been through a lot, and I respect that, you know?"
 
         chace "Look, if you really care about her, just be yourself. She’ll appreciate that more than anything."
 
         joonho "You really think I have a chance?"
+
+        show white
 
         narrator "{i}I nod.{/i}"
 
@@ -14696,9 +15830,13 @@ label part10:
 
         chace "Nope, not at all. In fact, she might really use the company."
 
+        show white C_happy
+
         narrator "{i}Joon-ho lets out a relieved breath, looking more at ease.{/i}"
 
         joonho "Thanks, Chace. I didn’t expect to have this kind of talk tonight, but I’m glad I did."
+
+        show white
 
         stop music fadeout 1.0
 
@@ -14725,9 +15863,13 @@ label part10:
 
     liang "Chace, man, you’ve been a huge part of this trip. You brought us all together in ways I don’t think any of us expected. So, here’s to safe travels, a smooth journey back, and... one hell of a memorable Christmas."
 
+    show white C_smile
+
     narrator "{i}Joon-ho raises his glass next.{/i}"
 
     joonho "You’ve been great, Chace. Cheers to more adventures."
+
+    show white
 
     perla "We’re gonna miss you!"
 
@@ -14747,11 +15889,15 @@ label part10:
 
     isagani "We’ll have an amazing New Year on behalf of your stead!"
 
+    show chace CP1_sad
+
     maja "Wait… Kuya, don’t cry! If you cry, I’m gonna cry as well."
 
     narrator "{i}I’m really going to miss them. I can barely lift my glass.{/i}"
 
     chace "*teary* I... I don’t even know what to say. You guys have made this trip unforgettable. Thank you. For everything."
+
+    show chace CP1_normal
 
     narrator "{i}I hug Maja, and the guys start laughing. They all cheer and clink their glasses together.{/i}"
 
@@ -14768,11 +15914,15 @@ label part10:
 
     narrator "{i}My suitcase is zipped up, and it hits me that this is it. The last bit of packing is finally done, all of my stuff is now tucked away neatly in my bag.{/i}"
 
+    show maja C_smile
+
     narrator "{i}Maja smiles as she hugs me.{/i}"
 
     maja "You promised, okay? Stay in touch."
 
     chace "I promise, Maja. Take care of yourself, okay? And... don’t forget about the choir. Be nice to them."
+
+    show maja C_normal
 
     isagani "Don’t worry. I’ll make sure she behaves and not act like a diva."
 
@@ -14837,11 +15987,15 @@ label part10:
 
     show recep_juan normal at right with dissolve
 
+    show recep_juan smiling
+
     recep_juan "Oh, Sir! Ma’am! Merry Christmas! Welcome to Hernan Resorts! Name please?"
 
     derek "Derek Jinglebum."
 
     recep_juan "Okay, sir. Please have a seat as I check our system. Thank youuuu!"
+
+    show recep_juan normal
 
     hide recep_juan normal with dissolve
     
@@ -14874,6 +16028,8 @@ label part10:
 
     derek "Anyway! We’re here for the holidays, treating the wife to a nice tropical Christmas and a New Year. You know how it is—gotta earn those husband points. But hey, work never stops, am I right?"
 
+    show chace CP2_shy
+
     chace "*nervous chuckle* Um… yeah…"
 
     derek "Since we’re both here, how about we hit the beach tomorrow? Boracay’s beaches are something else this time of year. Perfect for a little fun in the sun!"
@@ -14881,6 +16037,8 @@ label part10:
     narrator "{i}I give him an awkward smile, trying to figure out how to answer that.{/i}"
 
     chace "Uh, I don’t know, Derek. My leave ends on the 28th, and I’ve got to get back to work pretty soon."
+
+    show chace CP1_normal
 
     derek "What? Why? Did something happen here-"
 
@@ -14890,6 +16048,8 @@ label part10:
 
     menu:
         "Yes.":
+            show chace CP2_blush
+
             chace "Yes, I totally read my work email."
 
             isagani "Really? Are you sure?"
@@ -14897,6 +16057,8 @@ label part10:
             derek "Ahmm… Yeah, sure sure. Whatever you say. And what did the emails say?"
 
             chace "It was, uh, very... informative."
+
+            show chace CP1_normal
 
             derek "*chuckles* You’re such a dork, Chace. I can tell you didn’t read it."
 
@@ -14908,9 +16070,13 @@ label part10:
     label common19:
         stop music fadeout 1.0
             
+    show chace CP2_normal
+
     chace "Okay, fine. I didn’t read it. But in my defense, it was the holidays! I had family to think about, you know?"
 
     derek "Well, let me enlighten you, my star performer. You, my friend, are going to love this."
+
+    show chace CP1_normal
 
     narrator "{i}He leans in closer, a mischievous glint in his eye.{/i}"
 
@@ -14919,6 +16085,8 @@ label part10:
     derek "You see, thanks to your hard work launching the Jenkins-Harper project—while you were out of the office, might I add—the management has come to a very interesting conclusion."
 
     derek "The higher-ups realized that renting an office? Total waste of resources. Why? Because you—yes, you—proved that we can be just as productive, if not more, without sitting in some stuffy office all day."
+
+    show chace CP2_shocked
 
     narrator "{i}My mouth drops open. Remote work? That changes everything. Instead of having to fly back to the States immediately, I could stay here in the Philippines longer.{/i}"
 
@@ -14934,15 +16102,21 @@ label part10:
 
     chace "Are you serious? I thought I’d be in trouble for not reading my emails."
 
+    show chace CP1_normal
+
     derek "Quite the opposite. They’re thrilled. You’ve basically revolutionized our workflow. The higher-ups are even thinking about reworking the whole department’s structure to embrace more flexibility."
 
     derek "I forgot to mention, we lost a few folks—Rose, Shann Enriquez, Frances Grace, and Kesha. Always at the office but they weren’t exactly pulling their weight. Good riddance."
 
     narrator "{i}I stood there, stunned. Derek’s words were still echoing in my head, and I could hardly believe what he’d just said. I changed the entire company’s policy?{/i}"
 
+    call extra_derek_snowman from return_extra_derek_snowman
+
     narrator "{i}They’re going fully remote because of my work on the Jenkins-Harper project? I had thought I was just doing my job and trying my best to be a good team player, but it turned out I’d shifted the whole dynamic.{/i}"
 
     derek "You’re the reason we’re moving forward, Chace. The way you’ve handled the project, even from a distance, showed them that location doesn’t define performance. You’ve set the standard, and they’re all for it."
+
+    show chace CP1_happy
 
     chace "It’s… It’s a Christmas miracle!"
 
@@ -14952,11 +16126,21 @@ label part10:
 
     chace "Thanks, Derek… For all this time I thought nobody was seeing the effort I put into the company. This means a lot…"
 
+    show chace CP1_normal
+
     derek "So, what do you say? Tomorrow, we hit the beach, relax a little, and celebrate your success. You’ve earned it, my friend."
+
+    show chace CP2_happy
 
     chace "Sure! I’ll introduce you to my friends! This is Isagani, an amazing tour guide here in Boracay. And my… boyfriend."
 
+    show isagani C_smile
+
     narrator "{i}Isagani smiles. He extends his hand to Derek. He shakes it in return as his eyes widen.{/i}"
+
+    show isagani C_normal
+
+    show chace CP1_normal
 
     derek "Boyfriend? You have a boyfriend now?! That’s amazing! Soledad, look! He’s got a boyfriend now!"
 
@@ -14986,11 +16170,15 @@ label part10:
 
     recep_juan "If there’s anything we can do to make it more magical, you just let us know! Merry Christmas!"
 
+    show recep_juan nervous
+
     narrator "{i}The wife scowls at the receptionist and also gives him the not-so-merry gesture, making him flinch a bit. What a delightful woman.{/i}"
 
     recep_juan "Heh- No need for that, ma’am. Enjoy your stay?"
     
     narrator "{i}He hands over the keycards, and Derek gives him a half-hearted thumbs up as he leads his wife toward the elevator.{/i}"
+
+    show recep_juan normal
 
     derek "Let’s go, honey. See you soon, Chace! Again, check your work emails!"
 
@@ -14998,7 +16186,11 @@ label part10:
 
     recep_juan "Guys, we have a terror guest. Yeah… Total meanie. Watch yourselves."
 
+    show bebot happy
+
     bebot "Operation: Discreet Guest Service Alert activated! I shall proceed with… impeccable customer service. Let’s keep it extra sparkly and seasonably delightful!"
+
+    show bebot normal
 
     hide bebot normal
     hide recep_juan normal 
@@ -15008,6 +16200,8 @@ label part10:
 
     stop music fadeout 1.0
 
+    show chace CP1_happy
+
     narrator "{i}My heart races with excitement as it all sank in. I’m staying here. I’m not going back to the office. I could keep living this tropical life in Boracay, working remotely while surrounded by the people I care about. A huge grin spread across my face.{/i}"
 
     chace "I’m staying. I’m STAYING!"
@@ -15016,17 +16210,26 @@ label part10:
 
     play music chace_theme
 
+    show isagani C_happy
+
     narrator "{i}I nod. Without a word, Isagani pulls me into a tight embrace, his arms wrapping around me as if he never wanted to let go.{/i}"
 
     isagani "I’m so happy. We get to stay together."
 
     chace "Yeah. We do. I’m not going anywhere, Gani."
 
+    show chace CP1_normal
+    show isagani C_normal
+
     show maja C_normal at center with dissolve
 
     narrator "{i}Maja came running, and she practically tackled me in a hug.{/i}"
 
+    show maja C_happy
+
     maja "I heard everything! Ahhh! Oh my God! Kuya, that’s amazing! You did it! You get to stay!"
+
+    show maja C_normal
     
     show white at midright 
     show liang at right
@@ -15040,11 +16243,19 @@ label part10:
 
     liang "We saw how that woman flipped you guys out! HAHAHA!"
 
+    show maja C_smile
+
     maja "Hahaha! Omg! She was so mean! What is up with her?"
+
+    show maja C_normal
+
+    show isagani C_smile
 
     isagani "Anyway, what now? You get to stay with us. Maybe we can do another activity."
 
     chace "I need to check on my work emails though. I might have missed a lot."
+
+    show isagani C_normal
 
     joonho "You can do that later. Besides, it’s 9pm in the evening."
 
@@ -15076,7 +16287,11 @@ label part10:
     show recep_juan normal
     with dissolve
 
+    show recep_juan smiling
+
     recep_juan "Wait so, does that mean you’re all celebrating the New Year here? AWESOME!!"
+
+    show recep_juan normal
 
     stop music fadeout 1.0
 

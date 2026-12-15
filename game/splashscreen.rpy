@@ -1,4 +1,4 @@
-image temerstudio_logo = Transform("gui/temerstudio-logo.jpg", ysize=648, fit="contain")
+image temerstudio_logo = Transform("gui/temerstudio-logo.webp", ysize=648, fit="contain")
 
 label splashscreen:
     scene expression Solid("#feffff")

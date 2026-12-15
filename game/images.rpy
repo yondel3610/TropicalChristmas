@@ -213,6 +213,285 @@ init:
     image derek_normal = Transform("images/CROPPED_CHARACTERS/Derek/DEREK NORMAL.webp",crop=(0,0,831,1100),size=(450,720), fit="contain")
     image derek normal = At('derek_normal', sprite_highlight('derek'))
 
+    ## Facial expressions use the existing outfit framing and speaker highlighting.
+    python:
+        def _expression_sprite(base_image, filename, speaker):
+            framed_sprite = renpy.get_registered_image(base_image)
+            return At(framed_sprite("images/CROPPED_CHARACTERS/" + filename), sprite_highlight(speaker))
+
+    image chace young_happy = _expression_sprite(
+        "chace_young_normal",
+        "OPENING SPRITES/Kid Chace/kid chace happy.webp",
+        "chace")
+    image chace young_sad = _expression_sprite(
+        "chace_young_normal",
+        "OPENING SPRITES/Kid Chace/kid chace sad.webp",
+        "chace")
+    image mateo talking = _expression_sprite(
+        "mateo_normal",
+        "OPENING SPRITES/Kid Mateo/kid mateo 4 yrs old talking.webp",
+        "mateo")
+    image mateo sad = _expression_sprite(
+        "mateo_normal",
+        "OPENING SPRITES/Kid Mateo/kid mateo 4 yrs old sad.webp",
+        "mateo")
+    image belen happy = _expression_sprite(
+        "belen_normal",
+        "OPENING SPRITES/Belen Mcshane/mother happy.webp",
+        "belen")
+    image chace CP1_blush = _expression_sprite(
+        "chace_CP1_normal",
+        "Chace Mcshane/CASUAL/8. CASUAL - BLUSHING FACE.webp",
+        "chace")
+    image chace CP1_shocked = _expression_sprite(
+        "chace_CP1_normal",
+        "Chace Mcshane/CASUAL/12. CASUAL - SHOCKED FACE.webp",
+        "chace")
+    image chace SP1_happy = _expression_sprite(
+        "chace_SP1_normal",
+        "Chace Mcshane/SWIM WEAR/3. SWIM WEAR - HAPPY.webp",
+        "chace")
+    image chace SP1_sad = _expression_sprite(
+        "chace_SP1_normal",
+        "Chace Mcshane/SWIM WEAR/4. SWIM WEAR - SAD FACE.webp",
+        "chace")
+    image chace cosplay_shocked = _expression_sprite(
+        "chace_cosplay_normal",
+        "Chace Mcshane/CHUNG-HEE COSPLAY/10. CHUNG-HEE - SHOCKED FACE.webp",
+        "chace")
+    image chace cosplay_shy = _expression_sprite(
+        "chace_cosplay_normal",
+        "Chace Mcshane/CHUNG-HEE COSPLAY/8. CHUNG-HEE - SHY FACE.webp",
+        "chace")
+    image maja C_smile = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/2. CASUAL - SMILE.webp",
+        "maja")
+    image maja C_sad = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/3. CASUAL - SAD.webp",
+        "maja")
+    image maja C_happy = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/4. CASUAL - HAPPYY.webp",
+        "maja")
+    image maja C_blush = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/6. CASUAL - BLUSHING.webp",
+        "maja")
+    image maja C_shy = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/7. CASUAL - SHY.webp",
+        "maja")
+    image isagani C_sad = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/3. CASUAL - SAD FACE.webp",
+        "isagani")
+    image isagani C_happy = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/4. CASUAL - HAPPY FACE.webp",
+        "isagani")
+    image isagani C_sleeping = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/7. CASUAL - SLEEPING FACE.webp",
+        "isagani")
+    image isagani C_shy = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/8. CASUAL - SHY FACE.webp",
+        "isagani")
+    image white C_smile = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/2. CASUAL - SMILE.webp",
+        "white")
+    image white C_blush = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/6. CASUAL - BLUSHING.webp",
+        "white")
+    image perla S_wink = _expression_sprite(
+        "perla_S_normal",
+        "Perla/Perla Swimwear Wink.webp",
+        "perla")
+    image keef S_happy = _expression_sprite(
+        "keef_S_normal",
+        "Keef/keef Swimwear happy.webp",
+        "keef")
+    image noel confused = _expression_sprite(
+        "noel_highlight",
+        "Noel Bautista/Noel Normal Confused.webp",
+        "noel")
+    image recep_juan worried = _expression_sprite(
+        "recep_juan_normal",
+        "Receptionist Juan/Juan worried.webp",
+        "recep_juan")
+    image recep_juan nervous = _expression_sprite(
+        "recep_juan_normal",
+        "Receptionist Juan/Juan nervous.webp",
+        "recep_juan")
+    image bebot talking = _expression_sprite(
+        "bebot_normal",
+        "Bebot/Bebot Open Mouth.webp",
+        "bebot")
+    image bebot happy = _expression_sprite(
+        "bebot_normal",
+        "Bebot/Bebot Super Happy.webp",
+        "bebot")
+
+    image belen sad = _expression_sprite(
+        "belen_normal",
+        "OPENING SPRITES/Belen Mcshane/mother sad.webp",
+        "belen")
+    image recep_juan smiling = _expression_sprite(
+        "recep_juan_normal",
+        "Receptionist Juan/Juan smiling.webp",
+        "recep_juan")
+    image recep_juan explaining = _expression_sprite(
+        "recep_juan_normal",
+        "Receptionist Juan/Juan explaining.webp",
+        "recep_juan")
+    image white C_angry = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/5. CASUAL - ANGRY.webp",
+        "white")
+    image white xmas_smile = _expression_sprite(
+        "white_xmas_normal",
+        "Hwang Joon-ho/CHRISTMAS/2. CHRISTMAS - SMILEE.webp",
+        "white")
+    image white xmas_shy = _expression_sprite(
+        "white_xmas_normal",
+        "Hwang Joon-ho/CHRISTMAS/7. CHRISTMAS - SHY.webp",
+        "white")
+    image maja xmas_happy = _expression_sprite(
+        "maja_xmas_normal",
+        "Maja Angeles/CHRISTMAS COSTUME/4. XMAS COSTUME - HAPPY.webp",
+        "maja")
+    image maja xmas_smile = _expression_sprite(
+        "maja_xmas_normal",
+        "Maja Angeles/CHRISTMAS COSTUME/2. XMAS COSTUME - SMILE.webp",
+        "maja")
+    image chace xmas_happy = _expression_sprite(
+        "chace_xmas_normal",
+        "Chace Mcshane/SANTA/3. SANTA - HAPPY.webp",
+        "chace")
+
+    image chace CP2_smile = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/1. CASUAL(2) - SMILE FACE.webp",
+        "chace")
+    image chace CP2_happy = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/3. CASUAL(2) - HAPPY FACE.webp",
+        "chace")
+    image chace CP2_sad = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/4. CASUAL(2) - SAD FACE.webp",
+        "chace")
+    image chace CP2_angry = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/6. CASUAL(2) - ANGRY FACE (2).webp",
+        "chace")
+    image chace CP2_blush = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/8. CASUAL(2) - BLUSHING FACE.webp",
+        "chace")
+    image chace CP2_shy = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/10. CASUAL(2) - SHY FACE.webp",
+        "chace")
+    image chace CP2_scared = _expression_sprite(
+        "chace_CP2_normal",
+        "Chace Mcshane/CASUAL/11. CASUAL(2) - SCARED FACE.webp",
+        "chace")
+
+    image belen demure = _expression_sprite(
+        "belen_normal",
+        "OPENING SPRITES/Belen Mcshane/mother demure.webp",
+        "belen")
+    image mateo demure = _expression_sprite(
+        "mateo_normal",
+        "OPENING SPRITES/Kid Mateo/kid mateo 4 yrs old demure.webp",
+        "mateo")
+    image maja C_annoyed = _expression_sprite(
+        "maja_C_normal",
+        "Maja Angeles/CASUAL/5. CASUAL - ANNOYED.webp",
+        "maja")
+    image white C_sad = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/3. CASUAL - SAD.webp",
+        "white")
+    image white C_happy = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/4. CASUAL - HAPPY.webp",
+        "white")
+    image white C_shy = _expression_sprite(
+        "white_highlight",
+        "Hwang Joon-ho/CASUAL/7. CASUAL - SHY.webp",
+        "white")
+    image white xmas_happy = _expression_sprite(
+        "white_xmas_normal",
+        "Hwang Joon-ho/CHRISTMAS/4. CHRISTMAS - HAPPY.webp",
+        "white")
+    image white xmas_blush = _expression_sprite(
+        "white_xmas_normal",
+        "Hwang Joon-ho/CHRISTMAS/6. CHRISTMAS - BLUSHING.webp",
+        "white")
+    image isagani C_smile = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/2. CASUAL - SMILE FACE.webp",
+        "isagani")
+    image isagani C_angry = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/5. CASUAL - ANGRY FACE.webp",
+        "isagani")
+    image isagani C_blush = _expression_sprite(
+        "isagani_C_normal",
+        "Isagani Natividad/CASUAL/6. CASUAL - BLUSHING FACE.webp",
+        "isagani")
+    image isagani xmas_smile = _expression_sprite(
+        "isagani_xmas_normal",
+        "Isagani Natividad/CHRISTMAS COSTUME/2. DEER - SMILE FACE.webp",
+        "isagani")
+    image isagani xmas_happy = _expression_sprite(
+        "isagani_xmas_normal",
+        "Isagani Natividad/CHRISTMAS COSTUME/4. DEER - HAPPY FACE.webp",
+        "isagani")
+    image alon C_smirk = _expression_sprite(
+        "alon_C_normal",
+        "Father Alon/father Alon normal smirk.webp",
+        "alon")
+    image alon C_happy = _expression_sprite(
+        "alon_C_normal",
+        "Father Alon/father Alon normal.webp",
+        "alon")
+    image alon C_neutral = _expression_sprite(
+        "alon_C_normal",
+        "Father Alon/father-by-ico neutral face.webp",
+        "alon")
+    image perla S_sad = _expression_sprite(
+        "perla_S_normal",
+        "Perla/Perla Normal Sad.webp",
+        "perla")
+    image keef S_sad = _expression_sprite(
+        "keef_S_normal",
+        "Keef/Keef Swimwear Sad.webp",
+        "keef")
+    image noel smug = _expression_sprite(
+        "noel_highlight",
+        "Noel Bautista/Noel Normal Smug.webp",
+        "noel")
+    image noel xmas_confused = _expression_sprite(
+        "noel_xmas",
+        "Noel Bautista/Noel Normal Confused.webp",
+        "noel")
+    image recep_juan sad = _expression_sprite(
+        "recep_juan_normal",
+        "Receptionist Juan/Juan sad.webp",
+        "recep_juan")
+
+    image chace SP1_smile = _expression_sprite(
+        "chace_SP1_normal",
+        "Chace Mcshane/SWIM WEAR/2. SWIM WEAR - SMILE.webp",
+        "chace")
+
     ## bg images
     image bg black = im.Scale("images/BACKGROUNDS/black.webp", 1280, 720)
 
@@ -299,6 +578,7 @@ init:
     image 40_5 = Transform("images/NUMBERED_ILLUS/40.5.webp", ysize=720, fit="contain")
     image 41 = Transform("images/NUMBERED_ILLUS/41.webp", ysize=720, fit="contain")
     image 43 = Transform("images/NUMBERED_ILLUS/43.webp", ysize=720, fit="contain")
+    image 46 = Transform("images/NUMBERED_ILLUS/46.webp", ysize=720, fit="contain")
     image 47 = Transform("images/NUMBERED_ILLUS/47.webp", ysize=720, fit="contain")
     image 48 = Transform("images/NUMBERED_ILLUS/48.webp", ysize=720, fit="contain")
     image 49 = Transform("images/NUMBERED_ILLUS/49.webp", ysize=720, fit="contain")
@@ -308,8 +588,24 @@ init:
     image 57 = Transform("images/NUMBERED_ILLUS/57.webp", ysize=720, fit="contain")
     image 58 = Transform("images/NUMBERED_ILLUS/58.webp", ysize=720, fit="contain")
     image 59 = Transform("images/NUMBERED_ILLUS/59.webp", ysize=720, fit="contain")
+    image 60 = Transform("images/NUMBERED_ILLUS/60.webp", ysize=720, fit="contain")
+    image 61 = Transform("images/NUMBERED_ILLUS/61.webp", ysize=720, fit="contain")
+    image 62 = Transform("images/NUMBERED_ILLUS/62.webp", ysize=720, fit="contain")
+    image 63 = Transform("images/NUMBERED_ILLUS/63.webp", ysize=720, fit="contain")
+    image 64 = Transform("images/NUMBERED_ILLUS/64.webp", ysize=720, fit="contain")
+    image 65 = Transform("images/NUMBERED_ILLUS/65.webp", ysize=720, fit="contain")
 
     image white_overlay="#fff"
+
+    ## Crystal Cove montage
+    image crystal_cove_montage swimming = Fixed(
+        Solid("#000"),
+        Transform("images/Untitled299_20261122104956.webp", ysize=720, fit="contain", align=(0.5, 0.5)),
+    )
+    image crystal_cove_montage pageant = Fixed(
+        Solid("#000"),
+        Transform("images/Untitled305_0014-49-44_20261209003455.webp", ysize=720, fit="contain", align=(0.5, 0.5)),
+    )
 
     ## Food illus
     image food 01 = Transform("images/FOOD_ILLUS/FOOD01.webp", ysize=500, fit="contain")

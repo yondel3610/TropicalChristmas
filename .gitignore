@@ -6,8 +6,19 @@
 !/game/**/*.rpy
 !/game/**/*.rpym
 !/game/TODO.md
+!/game/STORY_ARCS.md
 !/game/script_version.txt
-!/game/gui/temerstudio-logo.jpg
+!/game/gui/**/*.webp
+!/game/images/NUMBERED_ILLUS/46.webp
+!/game/images/NUMBERED_ILLUS/57.webp
+!/game/images/NUMBERED_ILLUS/60.webp
+!/game/images/NUMBERED_ILLUS/61.webp
+!/game/images/NUMBERED_ILLUS/62.webp
+!/game/images/NUMBERED_ILLUS/63.webp
+!/game/images/NUMBERED_ILLUS/64.webp
+!/game/images/NUMBERED_ILLUS/65.webp
+!/game/images/Untitled299_20261122104956.webp
+!/game/images/Untitled305_0014-49-44_20261209003455.webp
 
 # Ignore local editor data, Ren'Py caches, and saves.
 /game/.codex/

@@ -73,3 +73,18 @@ init:
     define little_g2 = Character("Little Girl 2", color="#000000",callback = name_callback, cb_name = None)
     define momgnome = Character("Momgnome", color="#000000",callback = name_callback, cb_name = None)
     define vendor = Character("Vendor", color="#000000",callback = name_callback, cb_name = None)
+
+    ## Characters introduced in the extra scenes.
+    define amelia = Character("Amelia", color="#000000", callback=name_callback, cb_name=None)
+    define choir = Character("Choir", color="#000000", callback=name_callback, cb_name=None)
+    define min_jae = Character("Min-jae", color="#000000", callback=name_callback, cb_name=None)
+    define reporter = Character("Reporter", color="#000000", callback=name_callback, cb_name=None)
+    define clarita = Character("Clarita", color="#000000", callback=name_callback, cb_name=None)
+    define ride_driver = Character("Driver", color="#000000", callback=name_callback, cb_name=None)
+    define dj_lolzky = Character("DJ Lolzky Pusitoy", color="#000000", callback=name_callback, cb_name=None)
+    define female_tourist_1 = Character("Female Tourist 1", color="#000000", callback=name_callback, cb_name=None)
+    define female_tourist_2 = Character("Female Tourist 2", color="#000000", callback=name_callback, cb_name=None)
+    define female_tourist_3 = Character("Female Tourist 3", color="#000000", callback=name_callback, cb_name=None)
+    define man_2 = Character("Man 2", color="#000000", callback=name_callback, cb_name=None)
+    define taho_vendor = Character("Taho Vendor", color="#000000", callback=name_callback, cb_name=None)
+    define singing_snowman = Character("Snowman", color="#000000", callback=name_callback, cb_name=None)

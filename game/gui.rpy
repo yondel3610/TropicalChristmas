@@ -11,6 +11,10 @@ init offset = -2
 init python:
     gui.init(1280, 720)
 
+## Use WebP for button images selected by gui.button_properties.
+
+define gui.button_image_extension = ".webp"
+
 ## Enable checks for invalid or unstable properties in screens or transforms
 define config.check_conflicting_properties = True
 
@@ -20,7 +24,7 @@ define config.check_conflicting_properties = True
 ################################################################################
 
 define config.mouse = { }
-define config.mouse['default'] = [ ( "gui/mouse_cursor.png", 0, 0) ]
+define config.mouse['default'] = [ ( "gui/mouse_cursor.webp", 0, 0) ]
 
 
 ## Colors ######################################################################
@@ -100,8 +104,8 @@ define gui.title_text_size = 50
 ## Main and Game Menus #########################################################
 
 ## The images used for the main and game menus.
-define gui.main_menu_background = "gui/main_menu.png"
-define gui.game_menu_background = "gui/game_menu.png"
+define gui.main_menu_background = "gui/main_menu.webp"
+define gui.game_menu_background = "gui/game_menu.webp"
 
 
 ## Dialogue ####################################################################
