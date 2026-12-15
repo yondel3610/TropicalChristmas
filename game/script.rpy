@@ -104,9 +104,19 @@ label start:
 
     show chace young_happy
 
+    show white_overlay:
+        alpha 0.0
+        linear 0.2 alpha 0.5
+    show 01_7 at truecenter
+    with dissolve
+
     narrator "{i}While they’re chatting, Mateo and I look at each other and laugh. We look up at the starry sky.{/i}"
 
     chace "Me too, Mateo! I’m super excited! It’s almost here! "
+
+    hide white_overlay
+    hide 01_7
+    with dissolve
 
     show mateo talking
 
@@ -5651,6 +5661,12 @@ label part6:
 
     narrator "{i}He strode confidently to the center of the circle, his bronzed skin glowing under the light of the fire.{/i}"
 
+    show white_overlay:
+        alpha 0.0
+        linear 0.2 alpha 0.5
+    show 31 at truecenter
+    with dissolve
+
     narrator "{i}I held my breath as he began his routine. The fire staff he held twirled effortlessly in his hands, spinning in complex patterns that made it seem as if he was controlling the flames themselves.{/i}"
 
     narrator "{i}The crowd watched in awe as he moved, the fire creating trails of light that followed his every spin.{/i}"
@@ -5658,6 +5674,10 @@ label part6:
     narrator "{i}Every movement was fluid, precise, and captivating. He captivated.{/i}"
 
     narrator "{i}And then, Isagani brought the fire staff to his lips and breathed out, sending a huge plume of fire into the air. The flames roared, bright and fierce, illuminating the entire beach.{/i}"
+
+    hide white_overlay
+    hide 31
+    with dissolve
 
     show chace SP1_blush at left
 
@@ -8328,9 +8348,21 @@ label part7:
 
     narrator "{i}All of us marched to the beach with our hands up. Perla and Maja stayed behind, laughing and threatening us with the water gun if we didn’t keep moving.{/i}"
 
+    hide alon SS_normal
+    show white_overlay:
+        alpha 0.0
+        linear 0.2 alpha 0.5
+    show 36_5 at truecenter
+    with dissolve
+
     perla "C'mon boys!"
 
     maja "Hahaha! This would be a funny clip to upload!"
+
+    hide white_overlay
+    hide 36_5
+    show alon SS_normal at center
+    with dissolve
 
     white "Father Alon, what’s the theological stance on cannonballs into the ocean? Is it considered a sin to cause that much splash?"
 
@@ -8441,11 +8473,15 @@ label part7:
 
     hide crystal_cove_montage with dissolve
 
+    show liang S_laugh
+
     liang "Hahaha! Zero votes?! HAHAHAHA! I told you it would be no contest!"
 
     perla "Grrrr… You asked for it, Liang!"
 
     liang "Hey!! Ahh!! Stop squirting!"
+
+    show liang S_normal
 
     call extra_crystal_cove_ride from return_extra_crystal_cove_ride
 
@@ -13228,9 +13264,19 @@ label part8:
 
     chace "Totally! Lemme boot up my laptop!"
 
+    show white_overlay:
+        alpha 0.0
+        linear 0.2 alpha 0.5
+    show 43 at truecenter
+    with dissolve
+
     narrator "{i}For the next few hours, we lost ourselves in the world of Reflection Link.{/i}"
 
     isagani "Talk to Brenton. Make sure you talk to April afterwards. She’ll give you a clue."
+
+    hide white_overlay
+    hide 43
+    with dissolve
 
     narrator "{i}Isagani kept trying to show off with overly complex strategies, only to fail spectacularly half the time, which made us both double over in laughter.{/i}"
 

@@ -16,6 +16,7 @@ label extra_airport_carolers:
     narrator "{i}I slowed to a stop, luggage in one hand, letting the music wash over me. For a moment, it didn’t feel like an airport at all. It felt… like stepping into someone’s living room on Christmas Eve.{/i}"
     narrator "{i}I hadn’t heard that song in over twenty years.{/i}"
     narrator "{i}One of the performers—an older woman, maybe in her late forties with gentle eyes and a smile like home—stepped away from the group and approached me with open arms.{/i}"
+    show amelia regular at right with dissolve
     amelia "Maligayang Pasko, iho!"
     narrator "{i}She reached for my hand with both of hers, her palms warm and soft, her grip surprisingly firm.{/i}"
     chace "Oh, thank you. Uh… Maligayang Pasko too."
@@ -43,6 +44,7 @@ label extra_airport_carolers:
 
     show chace CP1_normal
     narrator "{i}She gave me one last smile, then hurried back to the group just as they began serenading an older couple near the baggage claim.{/i}"
+    hide amelia with dissolve
     narrator "{i}I glanced down to check that my laptop was still tucked safely in my bag—old habit. Then I took a breath, adjusted my grip on the handle, and stepped forward into the waiting crowd.{/i}"
     $ met_amelia_at_airport = True
     return
@@ -629,6 +631,11 @@ label extra_wave_club_encore:
     male_tourist_2 "THAT WAS INSAAAAANE!!!"
     female_tourist_2 "MARRY ME, FIRE GOD!!"
     narrator "{i}The crowd was still buzzing when a new figure swaggered into the sound booth. It was a mascot. Of a squid.{/i}"
+    show white_overlay:
+        alpha 0.0
+        linear 0.2 alpha 0.5
+    show dj_lolzky regular at truecenter zorder 10
+    with dissolve
     narrator "{i}His “tentacles” bobbed as he grabbed the mic.{/i}"
     dj_lolzky "BORACAY! ARE YOU ALIVE TONIGHT?!"
     narrator "{i}The beach erupted.{/i}"
@@ -640,6 +647,9 @@ label extra_wave_club_encore:
     perla "Woo! Party! Party! Liang, let’s cheer!"
     liang "Party! Party!"
     dj_lolzky "It’s time to turn UP! DJ LOLZKYYYY PUSITOY’s in the house—let’s make this Christmas beach party PUSIT-tively LEGENDARYYYY!!"
+    hide white_overlay
+    hide dj_lolzky
+    with dissolve
     joonho "Lolzky, huh? Weird name."
     liang "And Pusitoy!! I love it!! Look at that weird cute squid mascot hyping everyone up!!"
     perla "Just so you know, Chace. Pusit is like, Tagalog for squid."
@@ -725,7 +735,9 @@ label extra_poolside_eggnog:
     bebot "Fascinating input, valued guest! Holiday customs vary greatly between nations, enhancing the global richness of the Christmas experience here in Hernan Resorts! Book your room now and get 20%% off!"
     keef "I hope I get to taste eggnog again. It’s been years. Kinda miss that nutmeg punch. Maybe soon."
     chace "Oh, would you want one, Mr. Keef? I can grab you a glass. My treat."
+    show keef C_surprised
     keef "Really, Chace? That’s… really kind of you, man."
+    show keef C_normal
     bebot "Would you like to adjust your order, sir?"
     chace "Yeah. Make that three eggnogs, please."
     narrator "{i}Bebot beeped affirmatively, its LED eyes blinking like tiny Christmas lights.{/i}"
@@ -784,12 +796,14 @@ label extra_poolside_eggnog:
     chace "Careful, Maja. You might spill it."
     show chace SP1_smile
 
+    show keef C_smile
     keef "Thanks, Chace. Really. This takes me back to my old place… way before I ever moved here."
     chace "Don’t mention it, Mr. Keef. Just glad we can share eggnog here."
 
     show chace SP1_normal
     bebot "Ho! Ho! Ho! Merry Christmas! Ho! Ho! Ho!"
     isagani "Merry Christmas, Bebot! Ho! Ho! Ho!"
+    show keef C_normal
     hide bebot
     hide chace
     with dissolve
@@ -805,6 +819,7 @@ label extra_crystal_cove_ride:
     noel "—the altar lights might flicker again if we don’t get the power stabilized before midnight. You know how temperamental the sockets are."
     amelia "Really? Oh no. That could be bad. Shouldn’t we do something about that, Father?"
     narrator "{i}I turned and caught sight of her.{/i}"
+    show amelia regular at left with dissolve
     if met_amelia_at_airport:
         narrator "{i}Amelia. I’d seen her before. She was part of the choir that sang when I first arrived from the States.{/i}"
     narrator "{i}She wore a simple sundress now, with a scarf on her shoulders.{/i}"
@@ -839,6 +854,7 @@ label extra_crystal_cove_ride:
     noel "Um… Okay, Father. No promises, though."
     alon "sighs* Figures. Let’s just pray and hope for the best."
     narrator "{i}The woman walked off, gravel crunching beneath her sandals, her voice already lifting in friendly chatter as she guided the tourist.{/i}"
+    hide amelia with dissolve
     narrator "{i}Noel turned to me.{/i}"
     noel "Hey, Chace! Didn’t see you there!"
     chace "Hey, Noel. Hello, Father Alon. Who was that, by the way?"
@@ -868,6 +884,7 @@ label extra_crystal_cove_ride:
     isagani "Alright! Life jackets on, people! Safety first or no ride!"
     narrator "{i}He tossed one to Noel, who fumbled dramatically, then struck a heroic pose. Another went flying toward Joon-ho, who caught it without looking.{/i}"
     narrator "{i}I slipped mine on, buckled it shut—and then I saw it.{/i}"
+    show bg banana_boat with dissolve
     narrator "{i}I stopped in my tracks.{/i}"
     narrator "{i}No. Absolutely not.{/i}"
     chace "...That’s the banana boat?"
@@ -1135,6 +1152,7 @@ label extra_crystal_cove_shore:
     allChara "AHHHHH!!!"
     narrator "{i}The boat spun us around a few more times—one final, chaotic blur of wind, waves, and wild screaming—{/i}"
     narrator "{i}before finally slowing down and gliding back toward the shore. Drenched and dizzy, we stumbled off the inflatable.{/i}"
+    show bg crystal_cove_beach with dissolve
     narrator "{i}But the fun wasn’t over.{/i}"
     narrator "{i}We kicked off our life jackets and dove straight back into the water. We swam, floated, and splashed around, letting the sea rinse off the adrenaline.{/i}"
     narrator "{i}For a while, everything felt still.{/i}"
@@ -1668,6 +1686,7 @@ label extra_puto_bumbong:
     narrator "{i}The voices floated out from inside the church—soft and celestial, echoing through the stone arches and into the courtyard like a lullaby from heaven.{/i}"
     narrator "{i}We both froze. Still close. Too close.{/i}"
     narrator "{i}My breath caught in my throat as I pulled back slightly. He did the same. His hand brushed mine as it fell back to his side. My fingers itched from the contact.{/i}"
+    show amelia regular at center with dissolve
     amelia "Merry Christmas, everyone! We are still accepting donations for the church choir!"
     amelia "All proceeds will go toward repairing the church roofs damaged by yesterday’s flooding. Thank you, and God bless you all!"
     male_tourist "We should give."
@@ -1680,6 +1699,7 @@ label extra_puto_bumbong:
     amelia "Happy holidays to you and your family as well! We’ll make sure every peso donated goes to the renovation. Thank you very much!"
     female_tourist_2 "Such lovely souls… Bravo!"
     narrator "{i}The sound of clapping and rustling pesos and coins being dropped into baskets filled the air. The choir’s voices rose higher, harmonizing beautifully against the church walls, glowing beneath the golden light of a giant parol that spun gently above them.{/i}"
+    hide amelia with dissolve
     narrator "{i}Isagani and I looked at each other again.{/i}"
     narrator "{i}But this time, it was awkward. Shy. Like we were both caught mid-thought.{/i}"
     narrator "{i}I scratched the back of my head, pretending to adjust my hair.{/i}"

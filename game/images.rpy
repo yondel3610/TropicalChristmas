@@ -311,6 +311,19 @@ init:
         "perla_S_normal",
         "Perla/Perla Swimwear Wink.webp",
         "perla")
+    image liang S_laugh = _expression_sprite(
+        "liang_S_normal",
+        "Liang Go/Swimwear/1. BEACH WEAR - LIANG laughing.webp",
+        "liang")
+    image keef C_normal = At("keef_highlight", sprite_highlight("keef"))
+    image keef C_smile = _expression_sprite(
+        "keef_highlight",
+        "Keef/Normal Outfit/Keef smiling.webp",
+        "keef")
+    image keef C_surprised = _expression_sprite(
+        "keef_highlight",
+        "Keef/Normal Outfit/Keef SUPRISED.webp",
+        "keef")
     image keef S_happy = _expression_sprite(
         "keef_S_normal",
         "Keef/keef Swimwear happy.webp",
@@ -528,6 +541,7 @@ init:
     image bg wave_club = im.Scale("images/BACKGROUNDS/WAVE CLUB.webp", 1280, 720)
 
     image bg crystal_cove_beach = im.Scale("images/BACKGROUNDS/Crystal Cove Beach.webp", 1280, 720)
+    image bg banana_boat = Transform("images/BACKGROUNDS/BANANA BOAT.webp", size=(1280, 720), fit="fill")
     image bg crystal_cove_lagoon = im.Scale("images/BACKGROUNDS/Crystal Cove Lagoon.webp", 1280, 720)
     image bg crystal_cove_nipahuts = im.Scale("images/BACKGROUNDS/Crystal Cove Nipa Huts.webp", 1280, 720)
     image bg crystal_cove_pathway = im.Scale("images/BACKGROUNDS/Crystal Cove Pathway.webp", 1280, 720)
@@ -547,7 +561,11 @@ init:
 
     image bg ending_screen = im.Scale("images/BACKGROUNDS/ending screen.webp", 1280, 720)
 
+    image amelia regular = Transform("images/CROPPED_CHARACTERS/Amelia/Amelia Regular Outfit.webp", ysize=600, fit="contain")
+    image dj_lolzky regular = Transform("images/CROPPED_CHARACTERS/DJ LOLZKY/Regular Outfit.webp", ysize=500, fit="contain")
+
     ## Numbered illus
+    image 01_7 = Transform("images/NUMBERED_ILLUS/01.7.webp", ysize=720, fit="contain")
     image 05 = Transform("images/NUMBERED_ILLUS/05.webp", ysize=720, fit="contain")
     image 07 = Transform("images/NUMBERED_ILLUS/07.webp", ysize=720, fit="contain")
     image 08 = Transform("images/NUMBERED_ILLUS/08.webp", ysize=720, fit="contain")
@@ -569,10 +587,12 @@ init:
     image 28 = Transform("images/NUMBERED_ILLUS/28.webp", ysize=720, fit="contain")
     image 29 = Transform("images/NUMBERED_ILLUS/29.webp", ysize=720, fit="contain")
     image 30 = Transform("images/NUMBERED_ILLUS/30.webp", ysize=720, fit="contain")
+    image 31 = Transform("images/NUMBERED_ILLUS/31.webp", ysize=720, fit="contain")
     image 33_2 = Transform("images/NUMBERED_ILLUS/33.2.webp", ysize=720, fit="contain")
     image 33 = Transform("images/NUMBERED_ILLUS/33.webp", ysize=720, fit="contain")
     image 35 = Transform("images/NUMBERED_ILLUS/35.webp", ysize=720, fit="contain")
-    image 36 = Transform("images/NUMBERED_ILLUS/36.webp", xsize=1280, fit="contain")
+    image 36 = Transform("images/NUMBERED_ILLUS/36.webp", ysize=720, fit="contain")
+    image 36_5 = Transform("images/NUMBERED_ILLUS/36.5.webp", xsize=1280, fit="contain")
     image 38 = Transform("images/NUMBERED_ILLUS/38.webp", ysize=720, fit="contain")
     image 39 = Transform("images/NUMBERED_ILLUS/39.webp", ysize=720, fit="contain")
     image 40_5 = Transform("images/NUMBERED_ILLUS/40.5.webp", ysize=720, fit="contain")
@@ -580,7 +600,13 @@ init:
     image 43 = Transform("images/NUMBERED_ILLUS/43.webp", ysize=720, fit="contain")
     image 46 = Transform("images/NUMBERED_ILLUS/46.webp", ysize=720, fit="contain")
     image 47 = Transform("images/NUMBERED_ILLUS/47.webp", ysize=720, fit="contain")
-    image 48 = Transform("images/NUMBERED_ILLUS/48.webp", ysize=720, fit="contain")
+    image 48 = Transform(
+        Movie(
+            play="videos/Princess Switcheroo the Musical.webm",
+            image="images/NUMBERED_ILLUS/48.webp",
+            start_image="images/NUMBERED_ILLUS/48.webp"),
+        ysize=720,
+        fit="contain")
     image 49 = Transform("images/NUMBERED_ILLUS/49.webp", ysize=720, fit="contain")
     image 50 = Transform("images/NUMBERED_ILLUS/50.webp", ysize=720, fit="contain")
     image 51 = Transform("images/NUMBERED_ILLUS/51.webp", ysize=720, fit="contain")

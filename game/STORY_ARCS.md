@@ -46,17 +46,33 @@ The eight numbered WebP illustrations are in `images/NUMBERED_ILLUS/`. IDs `46` 
 | Artwork | Match | Placement and verification |
 | --- | --- | --- |
 | `60.webp` (Liang, Perla, and Chace build a sandcastle) | Strong match | **Extra 3**, pp. 78–79. Show the finished castle with all three builders present, before the choice of who should judge it. |
-| `61.webp` (Chace joins Isagani’s fire dance) | Strong match | **Extra 5**, pp. 117–118. Chace is beside Isagani and the flames during **Volunteer**. The PDF’s `#31` on p. 112 belongs to the earlier solo performance. There is no `31` image definition or `31.webp` in the current game. |
+| `61.webp` (Chace joins Isagani’s fire dance) | In game | **Extra 5**. Chace is beside Isagani and the flames during **Volunteer**. The solo performance uses `31.webp` in Part 6. |
 | `62.webp` (Maja and Joon-ho with the merry-go-round) | Strong match | **Extra 8**, pp. 196–197. Joon-ho holds the red-and-gold merry-go-round when he gives it to Maja in the **encourage her to ask** path. The gift handoff is absent from the other path. |
 | `63.webp` (Simbang Gabi gathering) | Strong match for the setting | **Extra 10**, pp. 284–286. The outdoor group with food matches the post-Mass gathering. The base vendor beat already has `#FOOD16`, which the game shows just before Extra 10. The group illustration fits the conversation after service. [Vendor and food cue](script.rpy#L13824) | 
-| `64.webp` (Derek and Chace) | Candidate | **Extra 12**, pp. 314–316. The hotel encounter with Derek, Chace, and BeBot fits the sequence around the gift reveal. The existing `#58` is a solo Derek portrait earlier in Part 10. [Existing Derek portrait cue](script.rpy#L14811) |
-| `65.webp` (Derek’s snow globe) | Candidate | **Extra 12**, p. 315. The artwork shows a snow globe, while the PDF describes a plush singing snowman with a button and movable arms. The scene and prop need to agree before assigning the close-up cue. |
+| `64.webp` (Derek, BeBot, and Chace) | In game | **Extra 12**, p. 316 of the revised PDF. The group illustration accompanies Derek’s Christmas gift reveal. |
+| `65.webp` (Derek’s singing snow globe) | In game | **Extra 12**, p. 316 of the revised PDF. The game’s existing adaptation uses a singing snow globe for the PDF’s singing plush snowman. The close-up appears when Derek plays the song. |
 | `46.webp` (Chace and Maja hug) | Strong match for an existing scene | **Part 8**, p. 262, `#46`. The nighttime beach and sibling embrace match the **Hug her** option. The PDF holds this image until that option ends. The game already has the branch and its two Maja points. The current branch uses dialogue and sprites. [Hug choice](script.rpy#L12178) |
 | `57.webp` (Isagani and Chace kiss) | In game | **Part 10**, p. 301, `#57`. The kiss branch uses the single-panel sunset artwork. The former two-panel daylight illustration is archived as `Old Illustrations/Isagani Chace kiss.webp`. [Kiss branch](script.rpy#L14322) |
 | `Untitled299_20261122104956.webp` | In game | **Part 7**, p. 167, Crystal Cove swimming narration before Extra 7. The PDF’s `#37` cue is immediately after the underwater handstands narration. The game currently shows this JPEG for the swimming beat and then returns to sprites. [Swimming cue](script.rpy#L7760) |
 | `Untitled305_0014-49-44_20261209003455.webp` | In game | **Part 7**, p. 168, Maja and Perla’s beach pageant before Extra 7. The game shows the image when the narrator introduces the pageant and returns to sprites before Liang teases Perla. [Pageant cue](script.rpy#L7810) |
 
-The review found no named new illustration for Extras **1, 2, 4, 6, 7, 9, or 11**. The Crystal Cove JPEGs play in the base montage that leads into Extra 7. Extra 11 describes a photo, and Extra 1 calls for the Salig Choral Society’s *Ilang Tulog Pa Ba?* video.
+### Revised PDF cues
+
+Page numbers below refer to *A Tropical Christmas W EXTRA SCENES-1.pdf*.
+
+| PDF page | Game asset | Scene |
+| --- | --- | --- |
+| 3 | `01.7.webp` | Young Chace and Mateo look up at the stars. |
+| 113 | `31.webp` | Isagani spins his fire staff during his solo at Wave Club. |
+| 166 | `36.webp` | Perla holds the water gun as the boys surrender. |
+| 168 | `36.5.webp` | The boys march to the beach with their hands up. |
+| 69, 265 | `43.webp` | Chace opens Reflection Link during the storm and again when he plays with Isagani. |
+| 202 | `Princess Switcheroo the Musical.webm` | The art animates during the movie choice. `48.webp` supplies the poster while the movie loads. |
+| 8, 170, 292 | Amelia’s regular sprite | Amelia greets Chace at arrivals, speaks with Noel and Father Alon at Crystal Cove, and takes donations after Mass. |
+| 121 | DJ Lolzky Pusitoy’s regular sprite | The squid mascot introduces himself at Wave Club. |
+| 172 | `BANANA BOAT.webp` | The inflatable disc is revealed. The scene returns to the beach after the ride. |
+
+The PDF repeats `#33.2` at Father Alon’s gazebo on p. 148. The artwork depicts Noel in his café uniform, so the game uses it for his Sunny Side Café entrance. Extra 1’s choir video and Extra 11’s photograph still have no verified asset match.
 
 ## Branch and continuity checks
 
