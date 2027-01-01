@@ -75,7 +75,7 @@ init:
     define vendor = Character("Vendor", color="#000000",callback = name_callback, cb_name = None)
 
     ## Characters introduced in the extra scenes.
-    define amelia = Character("Amelia", color="#000000", callback=name_callback, cb_name=None)
+    define amelia = Character("Amelia", color="#000000", callback=name_callback, cb_name="amelia")
     define choir = Character("Choir", color="#000000", callback=name_callback, cb_name=None)
     define min_jae = Character("Min-jae", color="#000000", callback=name_callback, cb_name=None)
     define reporter = Character("Reporter", color="#000000", callback=name_callback, cb_name=None)

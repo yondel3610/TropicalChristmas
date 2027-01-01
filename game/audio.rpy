@@ -18,6 +18,9 @@ init:
     define audio.airplane = "audio/OST/Airplane.ogg"
     define audio.ocean_waves = "audio/OST/Ocean Waves.ogg"
     define audio.thunderstorm = "audio/OST/Thunderstorm.ogg"
+    # rasunter255, gentle rainfall.wav (CC0). A looped excerpt of the recording.
+    # https://freesound.org/people/rasunter255/sounds/416227/
+    define audio.storm_walk_rain = "audio/OST/Storm Walk Rain.ogg"
     define audio.thunderstorm_waves = "audio/OST/Thunderstorm Waves.ogg"
     define audio.promise_xmas = "audio/OST/A Promise on Christmas Day.ogg"
     define audio.stuck_indoors = "audio/OST/Stuck Indoors.ogg"
@@ -46,3 +49,6 @@ init:
     define audio.airplane_beep = "audio/OST/Airplane Beep.ogg"
     define audio.plates_crashing = "audio/OST/Plates Crashing.ogg"
     define audio.thunder = "audio/OST/Thunder Sound Effect.ogg"
+    # Elevator Ding by Qvantor (CC0). Converted to OGG.
+    # https://freesound.org/people/Qvantor/sounds/879807/
+    define audio.elevator_ding = "audio/OST/Elevator Ding.ogg"

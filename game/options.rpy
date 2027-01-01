@@ -26,6 +26,13 @@ define gui.show_name = False
 
 define config.version = "1.1"
 
+## Enable developer shortcuts for SDK runs of this recovered distribution.
+init python hide:
+    import os
+
+    if os.path.isdir(os.path.join(config.renpy_base, "launcher", "game")):
+        config.developer = True
+
 
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.
@@ -83,7 +90,10 @@ define config.exit_transition = dissolve
 
 ## Between screens of the game menu.
 
-define config.intra_transition = dissolve
+define config.intra_transition = Dissolve(0.25)
+
+# Keep a sprite in its declared position when its expression changes.
+define config.sticky_positions = True
 
 
 ## Fade from the startup splash screen into the main menu.
@@ -225,6 +235,18 @@ init python:
 
 # define build.itch_project = "renpytom/test-project"
 
+transform young_chace_left:
+    xalign 0.04
+    yalign 1.0
+    xoffset 55
+    yoffset -63
+
+transform young_mateo_right:
+    xalign 0.96
+    yalign 1.0
+    xoffset -55
+    yoffset -63
+
 transform lowerleft:
     xcenter 0.40 yalign 1.5
 
@@ -236,7 +258,6 @@ transform midright:
 
 transform lowerright:
     xcenter 0.72 yalign 1.5
-
 
 # for 6 people
 transform left_1:
